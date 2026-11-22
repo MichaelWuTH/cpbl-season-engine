@@ -1,0 +1,9 @@
+# 官網另存頁面與原始資料：依 v1 使用守則不原樣轉貼
+/samples/
+/data/
+
+# 本機環境
+node_modules/
+.env
+*.log
+~$*

@@ -1,0 +1,11 @@
+{
+  "name": "cpbl-season-engine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "中職生態系｜賽季引擎 v1",
+  "scripts": {
+    "test": "node --test tests/",
+    "backtest": "node tools/run-backtest.js",
+    "demo": "node tools/run-backtest.js --demo"
+  }
+}
