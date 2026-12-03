@@ -1,0 +1,366 @@
+{
+  "_說明": "內容頁設定檔（內容頁規格書 C02、C04、C07、C10、C11）。改這裡不必改程式；下一次每日排程就生效。2026-12-02 查證。",
+  "window": {
+    "minDays": 3,
+    "maxDays": 90
+  },
+  "channels": [
+    {
+      "channelId": "UCMNRAapvcYtQks_QmfiTGkA",
+      "handle": "@BrotherElephantTV05",
+      "name": "CTBC Brothers 中信兄弟官方頻道",
+      "team": "中信兄弟",
+      "playlists": [],
+      "keywords": [
+        "Passion Sisters",
+        "PassionSisters",
+        "中場舞",
+        "開場舞",
+        "熱舞"
+      ],
+      "_查證": "球團官網 brothers.tw 連結"
+    },
+    {
+      "channelId": "UC1tHuRanhZ8i4fEKSNhhNJQ",
+      "handle": "@unilions",
+      "name": "統一獅 Uni Lions",
+      "team": "統一7-ELEVEn獅",
+      "playlists": [],
+      "keywords": [
+        "UniGirls",
+        "Uni Girls",
+        "UG女孩",
+        "中場舞",
+        "開場舞",
+        "熱舞"
+      ],
+      "_查證": "球團官網沒有放 YouTube 連結；頻道名稱與內容相符，未取得官方交叉確認"
+    },
+    {
+      "channelId": "UC93Ws4xytT8SawPOePIgqlQ",
+      "handle": "@RakutenMonkeys",
+      "name": "Rakuten Monkeys",
+      "team": "樂天桃猿",
+      "playlists": [],
+      "keywords": [
+        "Rakuten Girls",
+        "樂天女孩",
+        "中場舞",
+        "開場舞",
+        "熱舞"
+      ]
+    },
+    {
+      "channelId": "UCRMJiV43bd2w-g9olgC7zhA",
+      "handle": "@FubonGuardians",
+      "name": "Fubon Guardians 富邦悍將",
+      "team": "富邦悍將",
+      "playlists": [],
+      "keywords": [
+        "Fubon Angels",
+        "FubonAngels",
+        "中場舞",
+        "開場舞",
+        "熱舞"
+      ],
+      "_備註": "播放清單「2025 Fubon Angels mini」PL00lpBplNesxxOJMl2kQgHOvTsM1hCET1 最後更新 2025-08，已停更，未採用"
+    },
+    {
+      "channelId": "UCz7KmzFeewFNZDVoRdM5I_Q",
+      "handle": "@wdragons_baseball",
+      "name": "Dragons味全龍官方頻道",
+      "team": "味全龍",
+      "playlists": [],
+      "keywords": [
+        "小龍女",
+        "Dragon Beauties",
+        "中場舞",
+        "開場舞",
+        "熱舞"
+      ],
+      "_查證": "球團官網 wdragons.com 連結"
+    },
+    {
+      "channelId": "UCVBlrH9PZRWtgrfcrjmXZMA",
+      "handle": "@tsghawks",
+      "name": "台鋼雄鷹 TSG HAWKS",
+      "team": "台鋼雄鷹",
+      "playlists": [],
+      "keywords": [
+        "WING STARS",
+        "WingStars",
+        "中場舞",
+        "開場舞",
+        "熱舞"
+      ]
+    },
+    {
+      "channelId": "UCDt9GAqyRzc2e5BNxPrwZrw",
+      "handle": "@CPBL",
+      "name": "CPBL 中華職棒",
+      "team": null,
+      "playlists": [],
+      "keywords": [
+        "啦啦隊",
+        "Passion Sisters",
+        "UniGirls",
+        "Uni Girls",
+        "Rakuten Girls",
+        "Fubon Angels",
+        "小龍女",
+        "Dragon Beauties",
+        "WING STARS"
+      ],
+      "_查證": "中職官網 cpbl.com.tw 連結"
+    }
+  ],
+  "teamAliases": {
+    "中信兄弟": [
+      "Passion Sisters",
+      "PassionSisters"
+    ],
+    "統一7-ELEVEn獅": [
+      "UniGirls",
+      "Uni Girls",
+      "UG女孩"
+    ],
+    "樂天桃猿": [
+      "Rakuten Girls",
+      "樂天女孩"
+    ],
+    "富邦悍將": [
+      "Fubon Angels",
+      "FubonAngels"
+    ],
+    "味全龍": [
+      "小龍女",
+      "Dragon Beauties"
+    ],
+    "台鋼雄鷹": [
+      "WING STARS",
+      "WingStars"
+    ]
+  },
+  "exclude": {
+    "videoIds": [],
+    "titleKeywords": [
+      "全場精華",
+      "應援歌曲"
+    ]
+  },
+  "podcast": {
+    "title": "聽~棒賽的聲音！Voice of Baseball Game",
+    "rss": "https://feeds.soundon.fm/podcasts/d43ba3e2-38bb-40d2-a11b-44dc69dd3d02.xml",
+    "platforms": {
+      "SoundOn": "https://player.soundon.fm/p/d43ba3e2-38bb-40d2-a11b-44dc69dd3d02",
+      "Apple Podcasts": "https://podcasts.apple.com/tw/podcast/id1753704082",
+      "Spotify": "https://open.spotify.com/show/6OlucEH8uRVuiWH31VbuFR"
+    },
+    "latest": 5
+  },
+  "columns": {
+    "_說明": "運動視界沒有作者 RSS（只有全站 /feed，約 50 篇、涵蓋 3～4 天）；文章頁對腳本回 403，無法自動補標題。依 C11 改用手動清單，網址、標題、日期都手填。",
+    "siteFeed": "https://www.sportsv.net/feed",
+    "authorName": "",
+    "manual": [],
+    "latest": 5
+  },
+  "_members說明": "2026 各隊成員名字，來源：Drive「啦啦隊總表」2026PS/DB/RKG/FA/UG/WS 分頁（2026-12-02 讀取）。已去掉常見詞、6 字以內英文暱稱、兩隊同名（瑄瑄），被拿掉的列在 _membersDropped。每年換人時更新這裡。",
+  "members": {
+    "中信兄弟": [
+      "貴貴",
+      "凱蒂",
+      "峮峮",
+      "短今",
+      "晴兒",
+      "畇二",
+      "林可",
+      "君白",
+      "曼容",
+      "汶汶",
+      "怡琪",
+      "小迪",
+      "沛婕",
+      "夏蕾",
+      "少鹽",
+      "邊荷律",
+      "芊芊",
+      "衣宸",
+      "璇璇",
+      "JJUBI",
+      "金渡兒",
+      "容容",
+      "珮含"
+    ],
+    "味全龍": [
+      "李多慧",
+      "小映",
+      "霖霖",
+      "林襄",
+      "心璇",
+      "宜芳",
+      "賴可",
+      "馬妹",
+      "張晴",
+      "芮妮",
+      "小蛙",
+      "詩雅",
+      "沛沛",
+      "群群",
+      "佩霓",
+      "金娜妍",
+      "權喜原",
+      "姵宸",
+      "璦昀"
+    ],
+    "樂天桃猿": [
+      "琳妲",
+      "岱縈",
+      "卉妮",
+      "若潼",
+      "筠熹",
+      "熊霓",
+      "林穎樂",
+      "貝佳頤",
+      "禹菡",
+      "沈珈妤",
+      "溫妮",
+      "蜜卡登",
+      "崔荷潾",
+      "言梓璇",
+      "穆又甯",
+      "高橋佳帆",
+      "廉世彬",
+      "孟潔",
+      "河智媛",
+      "禹洙漢",
+      "高佳彬",
+      "金佳垠"
+    ],
+    "富邦悍將": [
+      "潔米",
+      "慈妹",
+      "秀秀子",
+      "維心",
+      "沁沁",
+      "卡洛琳",
+      "南珉貞",
+      "李雅英",
+      "李珠珢",
+      "禾羽",
+      "潔潔",
+      "雅惟",
+      "小芊",
+      "呱呱",
+      "陳愉",
+      "朴星垠",
+      "李晧禎",
+      "鄔語葶"
+    ],
+    "統一7-ELEVEn獅": [
+      "文慧真",
+      "子筑",
+      "Chihiro",
+      "千紘",
+      "冞冞",
+      "賴賴",
+      "曼萍",
+      "瑟七",
+      "斐棋",
+      "柔一",
+      "趙娟週",
+      "姸蓁",
+      "姿琳",
+      "希美",
+      "芮絲",
+      "侯芳",
+      "安惠志",
+      "藤本彩花"
+    ],
+    "台鋼雄鷹": [
+      "安芝儇",
+      "朴旻曙",
+      "螢螢",
+      "林浠",
+      "恬魚",
+      "昆昆",
+      "李樂",
+      "妡蔆",
+      "瑈瑈",
+      "芃芃",
+      "玖玖",
+      "陳怡婷",
+      "黃澄澄",
+      "筱雯",
+      "會晴"
+    ]
+  },
+  "_membersDropped": {
+    "常見詞": [
+      "希希",
+      "波波",
+      "妮可",
+      "牛奶",
+      "莎莎",
+      "維尼",
+      "桃子",
+      "貝拉",
+      "菲菲",
+      "口水",
+      "蘿拉",
+      "寧寧",
+      "靜靜",
+      "笑笑",
+      "彭彭",
+      "曲曲",
+      "宋宋",
+      "檸檬",
+      "丹丹",
+      "安娜",
+      "奶昔",
+      "大頭",
+      "栗子",
+      "貝兒",
+      "妮妮",
+      "幼齒",
+      "少少",
+      "一七",
+      "包子",
+      "安琪",
+      "小美",
+      "培根",
+      "妡0",
+      "艾琳",
+      "一粒",
+      "毛毛",
+      "米亞",
+      "尼莫",
+      "千千",
+      "芋頭",
+      "圈圈",
+      "米妮"
+    ],
+    "英文短暱稱": [
+      "Wendy",
+      "Yuri",
+      "Mika",
+      "Nikki",
+      "Kira",
+      "Jessy",
+      "Laynee",
+      "Yuki",
+      "Mina",
+      "Joy",
+      "Nozomi",
+      "Maggie",
+      "Mingo",
+      "JC",
+      "ET",
+      "Nina"
+    ],
+    "兩隊同名": [
+      "瑄瑄(中信兄弟)",
+      "瑄瑄(味全龍)"
+    ]
+  }
+}

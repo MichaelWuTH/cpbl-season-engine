@@ -7,28 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Noto+Sans+TC:wght@400;500;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/vbg.css?v=1">
 <style>
-  /* 視覺一律依 design.md（VBG Podcast 視覺規格）：直角線稿、無陰影漸層、只有球棒膚色與縫線紅兩個色彩動作 */
-  :root {
-    --surface: #ffffff; --surface-tint: #fdf3ea; --ink: #111111; --ink-muted: #5c5650; --hairline: #dcd3c9;
-    --bat-peach: #f8cbad; --stitch-red: #ff0000; --red-text: #c40000; --clay: #c4693f; --slate: #8a8178;
-    --display: 'Oswald', 'Noto Sans TC', sans-serif; --sans: 'Noto Sans TC', sans-serif; --mono: 'JetBrains Mono', monospace;
-    --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s6: 48px;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --surface: #111111; --surface-tint: #1d1a17; --ink: #ffffff; --ink-muted: #b9b2aa; --hairline: #3a352f; --stitch-red: #ff4a4a; --red-text: #ff7a7a; --clay: #e8946a; }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--surface); color: var(--ink); font: 400 16px/26px var(--sans); }
-  main { max-width: 1180px; margin: 0 auto; padding: var(--s4) var(--s3) var(--s6); }
-  .eyebrow { font: 500 12px/16px var(--mono); color: var(--ink-muted); letter-spacing: .04em; margin: 0 0 var(--s1); }
-  h1 { font: 700 40px/46px var(--display); margin: 0 0 var(--s1); }
-  h2 { font: 700 28px/34px var(--display); margin: 0 0 var(--s1); }
-  .sub { color: var(--ink-muted); font-size: 14px; line-height: 22px; margin: 0; }
-  .caption { font: 500 12px/18px var(--sans); color: var(--ink-muted); }
-  section { margin-top: var(--s6); }
-  header { border-bottom: 2px solid var(--ink); padding-bottom: var(--s3); }
-
+  /* 共用的色彩、字型、導覽列與頁尾在 shared/vbg.css；這裡只放第一頁自己的版面 */
   .notice { margin-top: var(--s3); padding: var(--s2) var(--s3); background: var(--surface-tint); border: 1.5px solid var(--ink); border-radius: 12px; font-size: 14px; line-height: 22px; }
   .notice b { font-weight: 700; }
 
@@ -37,7 +18,7 @@
   .bar > i { display: block; height: 100%; width: 0; background: var(--bat-peach); border-right: 1.5px solid var(--ink); }
 
   .split { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: var(--s4); margin-top: var(--s3); align-items: start; }
-  @media (max-width: 880px) { .split { grid-template-columns: 1fr; } h1 { font-size: 32px; line-height: 38px; } }
+  @media (max-width: 880px) { .split { grid-template-columns: 1fr; } }
 
   .chart { position: relative; }
   .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -73,17 +54,13 @@
   .tile.main .caption { color: #111111; }
   .tile .label { font: 500 12px/16px var(--mono); margin: 0 0 var(--s1); }
   .stat { font: 600 56px/56px var(--display); font-variant-numeric: tabular-nums; margin: 0 0 var(--s1); }
-  .tag { display: inline-block; border: 1.5px solid var(--ink); border-radius: 4px; padding: 0 var(--s1); font: 500 12px/20px var(--sans); margin-left: var(--s1); vertical-align: middle; }
-  .tag.fail { color: var(--red-text); border-color: var(--red-text); }
   ul.notes { margin: var(--s3) 0 0; padding-left: 1.2em; color: var(--ink-muted); font-size: 14px; line-height: 22px; }
-  footer { margin-top: var(--s6); padding-top: var(--s2); border-top: 1px solid var(--hairline); }
-  .hidden { display: none; }
-  .err { color: var(--red-text); }
 </style>
 </head>
 <body>
+<nav id="sitenav"></nav>
 <main>
-  <header>
+  <header class="page">
     <p class="eyebrow">中職生態系｜賽季引擎 v1</p>
     <h1 id="headline">正在重建賽季…</h1>
     <p class="sub" id="subhead">逐場重建中，每一場只用比賽日以前的資料。</p>
@@ -129,11 +106,12 @@
     </section>
   </div>
 
-  <footer>
+  <footer class="site" id="sitefooter">
     <p class="caption" id="source"></p>
   </footer>
 </main>
 
+<script src="shared/site.js?v=1"></script>
 <script src="../engine/engine.js?v=4"></script>
 <script src="../engine/backtest.js?v=4"></script>
 <script src="data/config.js?v=4"></script>
