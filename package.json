@@ -8,6 +8,7 @@
     "backtest": "node tools/run-backtest.js",
     "demo": "node tools/run-backtest.js --demo",
     "fetch": "node tools/fetch-content.js",
-    "build": "node tools/build-site.js"
+    "build": "node tools/build-site.js",
+    "export:playoff": "node tools/export-playoff.js"
   }
 }

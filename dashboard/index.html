@@ -13,12 +13,6 @@
   .notice { margin-top: var(--s3); padding: var(--s2) var(--s3); background: var(--surface-tint); border: 1.5px solid var(--ink); border-radius: 12px; font-size: 14px; line-height: 22px; }
   .notice b { font-weight: 700; }
 
-  .status-box { margin-top: var(--s4); padding: var(--s3); border: 1.5px solid var(--ink); border-radius: 12px; background: var(--surface-tint); }
-  .status-box h2 { margin: 0 0 var(--s1); font-size: 24px; line-height: 32px; }
-  .status-box p { margin: 0 0 var(--s2); color: var(--ink-muted); font-size: 14px; line-height: 22px; }
-  .status-box .actions { display: flex; flex-wrap: wrap; gap: var(--s1); }
-  @media (max-width: 480px) { .status-box { padding: var(--s2); } }
-
   .progress { margin-top: var(--s4); }
   .bar { height: 16px; border: 1.5px solid var(--ink); background: var(--surface); }
   .bar > i { display: block; height: 100%; width: 0; background: var(--bat-peach); border-right: 1.5px solid var(--ink); }
@@ -71,15 +65,6 @@
     <h1 id="headline">正在重建賽季…</h1>
     <p class="sub" id="subhead">逐場重建中，每一場只用比賽日以前的資料。</p>
   </header>
-
-  <div class="status-box hidden" id="coming-soon" role="status">
-    <h2>季後賽機率整理中</h2>
-    <p>這一頁的計算結果正在整理成可公開的版本，先看看其他內容：</p>
-    <div class="actions">
-      <a class="btn primary" href="cheer.html">啦啦隊影片排行</a>
-      <a class="btn" href="listen.html">Podcast 與專欄</a>
-    </div>
-  </div>
 
   <div class="notice hidden" id="demo-notice"><b>示範資料。</b>以下球隊與戰績都是引擎自己模擬出來的虛構賽季，只用來確認流程與版面，不是中職實際戰績。在 <code>data/config.js</code> 填入 Google Sheet 的 CSV 網址後，這一頁就改讀官網回填的逐場資料。</div>
 
@@ -165,6 +150,13 @@
   let firstDraw = true;
   const pct = (x) => (x >= 0.9995 ? '100%' : x < 0.0005 ? '0%' : (x * 100).toFixed(x > 0.995 || x < 0.005 ? 1 : 0) + '%');
   const md = (iso) => Number(iso.slice(5, 7)) + '/' + Number(iso.slice(8, 10));
+  function taipeiDate(iso) {
+    const t = Date.parse(iso);
+    if (Number.isNaN(t)) return '—';
+    const d = new Date(t + 8 * 3600e3);
+    const p2 = (n) => String(n).padStart(2, '0');
+    return d.getUTCFullYear() + '-' + p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate());
+  }
   const el = (name, attrs, text) => {
     const n = document.createElementNS(SVG, name);
     for (const k in attrs) n.setAttribute(k, attrs[k]);
@@ -172,8 +164,28 @@
     return n;
   };
 
+  const FILE_PROTOCOL_MSG = '這個頁面要透過網頁伺服器開啟才讀得到資料。請在專案資料夾執行 python -m http.server 8765，再用瀏覽器開 http://localhost:8765/dashboard/index.html。';
+  const useResult = !!CONFIG.resultJson;
   const src = CONFIG.sheetCsv || {};
-  const useSheet = !!(src.games && src.batting && src.pitching);
+  const useSheet = !useResult && !!(src.games && src.batting && src.pitching);
+
+  async function loadResult() {
+    if (location.protocol === 'file:') throw new Error(FILE_PROTOCOL_MSG);
+    const r = await fetch(CONFIG.resultJson, { cache: 'no-cache' });
+    if (!r.ok) throw new Error('讀取計算結果失敗（HTTP ' + r.status + '）');
+    let json;
+    try { json = await r.json(); } catch (e) { throw new Error('計算結果格式錯誤，無法解析 JSON。'); }
+    if (!json || typeof json !== 'object' || json.version !== 1) {
+      throw new Error('計算結果格式或版本不符（需要 version = 1）。');
+    }
+    if (!json.curve || !Array.isArray(json.curve.teams) || json.curve.teams.length === 0 || !Array.isArray(json.curve.points) || json.curve.points.length === 0) {
+      throw new Error('計算結果缺少有效的季後賽機率資料。');
+    }
+    if (!json.backtest || !json.backtest.bs || !json.opts) {
+      throw new Error('計算結果缺少回測或設定欄位。');
+    }
+    return json;
+  }
 
   async function loadData() {
     if (!useSheet) {
@@ -181,9 +193,7 @@
       const d = window.CPBL_DEMO;
       return { games: B.fromTable(d.games), batting: B.fromTable(d.batting), pitching: B.fromTable(d.pitching) };
     }
-    if (location.protocol === 'file:') {
-      throw new Error('這個頁面要透過網頁伺服器開啟才讀得到資料。請在專案資料夾執行 python -m http.server 8765，再用瀏覽器開 http://localhost:8765/dashboard/index.html。');
-    }
+    if (location.protocol === 'file:') throw new Error(FILE_PROTOCOL_MSG);
     const get = async (u) => { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw new Error('讀取資料失敗（HTTP ' + r.status + '）'); return B.parseCsv(await r.text()); };
     const three = async (c) => { const [games, batting, pitching] = await Promise.all([get(c.games), get(c.batting), get(c.pitching)]); return { games, batting, pitching }; };
     const cur = await three(src);
@@ -212,12 +222,12 @@
     });
   }
 
-  let R = null, DATA = null, focus = 0, hoverIdx = null;
+  let R = null, META = null, focus = 0, hoverIdx = null;
 
   function render() {
     const pts = R.curve.points, teams = R.curve.teams, last = pts[pts.length - 1];
     const dated = pts.filter((p) => p.date !== null);
-    const endDate = DATA.games.filter((g) => g.played).slice(-1)[0].date;
+    const endDate = META.lastDate;
     const xDate = (p) => Date.parse((p.date === null ? endDate : p.date) + 'T00:00:00Z') + (p.date === null ? 864e5 : 0);
     const t0 = xDate(pts[0]), t1 = xDate(last);
     const W = 720, H = 400, m = { l: 44, r: 96, t: 12, b: 28 };
@@ -288,9 +298,8 @@
     $('table-caption').textContent = (cur.date === null ? '例行賽全部結束' : cur.date + ' 開賽前') + '｜已完賽 ' + cur.played + ' 場、剩 ' + cur.remaining + ' 場。戰績為勝-敗-和。點球隊可加粗該隊曲線。';
   }
 
-  function renderStatic(opts) {
+  function renderStatic(opts, generatedAt) {
     const pts = R.curve.points, teams = R.curve.teams, last = pts[pts.length - 1], bt = R.backtest;
-    const played = DATA.games.filter((g) => g.played);
     const ranked = teams.map((t, i) => ({ t, i, p: last.teams[i].playoff })).sort((a, b) => b.p - a.p);
     focus = ranked[0].i;
     if (last.remaining === 0) {
@@ -298,53 +307,52 @@
     } else {
       $('headline').textContent = ranked[0].t + '季後賽機率 ' + pct(ranked[0].p) + '，目前全聯盟最高';
     }
-    $('subhead').textContent = played[0].date + ' 至 ' + played[played.length - 1].date + '，已完賽 ' + played.length + ' 場；每 ' + opts.everyDays + ' 天重算一次，每次模擬 ' + opts.nSeasonSims.toLocaleString() + ' 個剩餘賽季。';
+    $('subhead').textContent = META.firstDate + ' 至 ' + META.lastDate + '，已完賽 ' + META.playedCount + ' 場；每 ' + opts.everyDays + ' 天重算一次，每次模擬 ' + opts.nSeasonSims.toLocaleString() + ' 個剩餘賽季。';
     $('chart-caption').textContent = '季後賽機率＝模擬中成為三支晉級球隊之一的比例。每個時間點只用當天以前的逐場資料；未來場次的先發投手按各隊已發生的輪值循環。曲線是每週估計值之間的平滑連線，數值本身沒有做平滑。';
-    const f = (v) => v.toFixed(4), demo = !useSheet;
+    const f = (v) => v.toFixed(4), demo = !useResult && !useSheet, hasPrev = opts.prevGames !== null && opts.prevGames !== undefined;
     $('bt-headline').textContent = (bt.pass ? '引擎逐場 Brier ' + f(bt.bs.engine) + '，低於兩條基準線' : '引擎逐場 Brier ' + f(bt.bs.engine) + '，沒有同時低於兩條基準線') + (demo ? '（示範資料，不算驗收）' : '');
-    $('bt-sub').textContent = '樣本 ' + bt.n + ' 場，每場開打前預測主隊勝率；小樣本拉回 k = ' + opts.k + '，每場模擬 ' + opts.nSims.toLocaleString() + ' 次。' + (opts.prev ? '球員起始能力值取自前一季（' + opts.prev.games + ' 場）。' : '');
+    $('bt-sub').textContent = '樣本 ' + bt.n + ' 場，每場開打前預測主隊勝率；小樣本拉回 k = ' + opts.k + '，每場模擬 ' + opts.nSims.toLocaleString() + ' 次。' + (hasPrev ? '球員起始能力值取自前一季（' + opts.prevGames + ' 場）。' : '');
     $('bs-engine').textContent = f(bt.bs.engine);
     $('bs-a').textContent = f(bt.bs.A);
     $('bs-b').textContent = f(bt.bs.B);
     const tag = document.createElement('span');
     tag.className = 'tag' + (bt.pass ? '' : ' fail');
     tag.textContent = bt.pass ? '通過' : '未通過';
-    $('bs-engine-note').replaceChildren(document.createTextNode('打席級模擬，不加主場優勢' + (opts.prev ? '，帶入前一季' : '')), tag);
+    $('bs-engine-note').replaceChildren(document.createTextNode('打席級模擬，不加主場優勢' + (hasPrev ? '，帶入前一季' : '')), tag);
     const gap = (v) => (v - bt.bs.engine >= 0 ? '比引擎高 ' : '比引擎低 ') + f(Math.abs(v - bt.bs.engine));
     $('bs-a-note').textContent = gap(bt.bs.A);
     $('bs-b-note').textContent = gap(bt.bs.B);
-    $('source').textContent = (demo ? '資料來源：引擎產生的虛構賽季（示範）。' : '資料來源：中華職棒大聯盟官網逐場成績看板，僅用於計算，不轉貼原始表格。') + '資料更新至 ' + played[played.length - 1].date + '。';
+    $('source').textContent = useResult
+      ? '資料來源：中華職棒大聯盟官網逐場成績看板，僅用於計算；網站只公開計算結果，不轉貼原始表格。計算於 ' + taipeiDate(generatedAt) + '，資料更新至 ' + META.lastDate + '。'
+      : (demo ? '資料來源：引擎產生的虛構賽季（示範）。' : '資料來源：中華職棒大聯盟官網逐場成績看板，僅用於計算，不轉貼原始表格。') + '資料更新至 ' + META.lastDate + '。';
   }
 
   async function main() {
-    if (CONFIG.comingSoon === true) {
-      $('headline').textContent = '季後賽機率';
-      $('subhead').textContent = '中職賽季引擎逐場模擬與各隊季後賽晉級機率（公開版整理中）。';
-      $('demo-notice').classList.add('hidden');
-      $('progress').classList.add('hidden');
-      $('content').classList.add('hidden');
-      $('coming-soon').classList.remove('hidden');
-      const setUpdatedNull = () => {
-        if (window.VBGSite && typeof window.VBGSite.setUpdated === 'function') {
-          window.VBGSite.setUpdated(null);
-        }
-      };
-      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setUpdatedNull);
-      else setUpdatedNull();
-      return;
-    }
     try {
+      if (useResult) {
+        $('progress').classList.add('hidden');
+        $('headline').textContent = '正在讀取計算結果…';
+        $('subhead').textContent = '載入季後賽機率與回測結果。';
+        const json = await loadResult();
+        META = { firstDate: json.firstDate, lastDate: json.lastDate, playedCount: json.playedCount };
+        R = { curve: json.curve, backtest: json.backtest };
+        $('content').classList.remove('hidden');
+        renderStatic(json.opts, json.generatedAt);
+        render();
+        return;
+      }
       if (!useSheet) $('demo-notice').classList.remove('hidden');
       const raw = await loadData();
-      DATA = B.normalize(raw);
+      const data = B.normalize(raw);
       const prev = raw.prev ? B.seasonSummary(B.normalize(raw.prev)) : null;
-      const opts = { k: useSheet ? CONFIG.k : CONFIG.kDemo, nSims: 2000, everyDays: 7, nGameSims: 800, nSeasonSims: 10000, prev };
+      const opts = { k: useSheet ? CONFIG.k : CONFIG.kDemo, nSims: 2000, everyDays: 7, nGameSims: 800, nSeasonSims: 10000, prev, prevGames: prev ? prev.games : null };
       // 同一份資料與設定算過就記在本機，重新整理不必再等
-      const played = DATA.games.filter((g) => g.played);
+      const played = data.games.filter((g) => g.played);
+      META = { firstDate: played[0].date, lastDate: played[played.length - 1].date, playedCount: played.length };
       const key = 'cpbl-engine-v4|' + [played.length, played[played.length - 1].date, opts.k, opts.nSims, opts.nGameSims, opts.nSeasonSims, opts.everyDays, B.DEFAULTS.hfa, prev ? prev.games + 'x' + B.DEFAULTS.prevWeight : 'noprev'].join('|');
       try { const hit = JSON.parse(localStorage.getItem(key) || 'null'); if (hit) R = hit; } catch (e) { /* 沒有快取就重算 */ }
       if (!R) {
-        R = await compute(DATA, opts);
+        R = await compute(data, opts);
         try { localStorage.setItem(key, JSON.stringify({ curve: R.curve, backtest: { n: R.backtest.n, bs: R.backtest.bs, pass: R.backtest.pass } })); } catch (e) { /* 存不了也不影響顯示 */ }
       }
       $('progress').classList.add('hidden');
