@@ -22,11 +22,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # 第一段：測試、抓資料、提交、建置並上傳網站。部署失敗時只要重跑第二段，不會重抓資料。
   update:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    outputs:
+      fetch: ${{ steps.fetch.outcome }}
     steps:
       - name: 取得程式碼
         uses: actions/checkout@v4
@@ -59,6 +59,8 @@ jobs:
             echo "內容資料沒有變更，略過提交"
           else
             git commit -m "每日更新內容資料 $(TZ=Asia/Taipei date +%F)"
+            # 執行期間若有人推了新 commit，先接上最新版本再推，避免推送被拒
+            git pull --rebase origin main
             git push
           fi
 
@@ -73,11 +75,19 @@ jobs:
         with:
           path: _site
 
+  # 第二段：把第一段上傳的網站部署到 GitHub Pages
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - name: 部署到 GitHub Pages
         id: deploy
         uses: actions/deploy-pages@v4
 
-      # 若抓資料步驟失敗，最後將整個工作標記為失敗，讓 GitHub 寄信通知
+      # 若抓資料步驟失敗，最後將整個 run 標記為失敗，讓 GitHub 寄信通知（成功抓到的部分已照常部署）
       - name: 檢查資料抓取結果
-        if: steps.fetch.outcome == 'failure'
+        if: needs.update.outputs.fetch == 'failure'
         run: exit 1
