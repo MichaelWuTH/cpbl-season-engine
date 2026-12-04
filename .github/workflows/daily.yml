@@ -1,0 +1,83 @@
+name: 每日更新與部署
+
+on:
+  schedule:
+    # UTC 22:00＝台北時間每天 06:00
+    - cron: '0 22 * * *'
+  # 允許在 GitHub Actions 頁面手動執行
+  workflow_dispatch:
+  # 推送到 main 分支時重新建置並部署網站
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+# 同一時間只允許一個 GitHub Pages 部署，不取消正在進行中的工作
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: 取得程式碼
+        uses: actions/checkout@v4
+
+      - name: 設定 Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 執行測試
+        run: npm test
+
+      # 只在排程或手動執行時抓資料；部分頻道失敗時仍繼續流程，先把成功的部分存下來並部署
+      - name: 抓取最新內容資料
+        id: fetch
+        if: github.event_name != 'push'
+        continue-on-error: true
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: npm run fetch
+
+      # 若資料檔有變動才提交並推送回 repo
+      - name: 提交更新後的內容資料
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dashboard/data/cheer.json dashboard/data/listen.json
+          if git diff --cached --quiet; then
+            echo "內容資料沒有變更，略過提交"
+          else
+            git commit -m "每日更新內容資料 $(TZ=Asia/Taipei date +%F)"
+            git push
+          fi
+
+      - name: 建置公開網站
+        run: npm run build
+
+      - name: 設定 GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: 上傳網站建置產物
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: 部署到 GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4
+
+      # 若抓資料步驟失敗，最後將整個工作標記為失敗，讓 GitHub 寄信通知
+      - name: 檢查資料抓取結果
+        if: steps.fetch.outcome == 'failure'
+        run: exit 1

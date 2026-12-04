@@ -7,6 +7,7 @@
     "test": "node --test tests/",
     "backtest": "node tools/run-backtest.js",
     "demo": "node tools/run-backtest.js --demo",
-    "fetch": "node tools/fetch-content.js"
+    "fetch": "node tools/fetch-content.js",
+    "build": "node tools/build-site.js"
   }
 }

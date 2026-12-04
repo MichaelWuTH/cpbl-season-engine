@@ -13,6 +13,12 @@
   .notice { margin-top: var(--s3); padding: var(--s2) var(--s3); background: var(--surface-tint); border: 1.5px solid var(--ink); border-radius: 12px; font-size: 14px; line-height: 22px; }
   .notice b { font-weight: 700; }
 
+  .status-box { margin-top: var(--s4); padding: var(--s3); border: 1.5px solid var(--ink); border-radius: 12px; background: var(--surface-tint); }
+  .status-box h2 { margin: 0 0 var(--s1); font-size: 24px; line-height: 32px; }
+  .status-box p { margin: 0 0 var(--s2); color: var(--ink-muted); font-size: 14px; line-height: 22px; }
+  .status-box .actions { display: flex; flex-wrap: wrap; gap: var(--s1); }
+  @media (max-width: 480px) { .status-box { padding: var(--s2); } }
+
   .progress { margin-top: var(--s4); }
   .bar { height: 16px; border: 1.5px solid var(--ink); background: var(--surface); }
   .bar > i { display: block; height: 100%; width: 0; background: var(--bat-peach); border-right: 1.5px solid var(--ink); }
@@ -65,6 +71,15 @@
     <h1 id="headline">正在重建賽季…</h1>
     <p class="sub" id="subhead">逐場重建中，每一場只用比賽日以前的資料。</p>
   </header>
+
+  <div class="status-box hidden" id="coming-soon" role="status">
+    <h2>季後賽機率整理中</h2>
+    <p>這一頁的計算結果正在整理成可公開的版本，先看看其他內容：</p>
+    <div class="actions">
+      <a class="btn primary" href="cheer.html">啦啦隊影片排行</a>
+      <a class="btn" href="listen.html">Podcast 與專欄</a>
+    </div>
+  </div>
 
   <div class="notice hidden" id="demo-notice"><b>示範資料。</b>以下球隊與戰績都是引擎自己模擬出來的虛構賽季，只用來確認流程與版面，不是中職實際戰績。在 <code>data/config.js</code> 填入 Google Sheet 的 CSV 網址後，這一頁就改讀官網回填的逐場資料。</div>
 
@@ -302,6 +317,22 @@
   }
 
   async function main() {
+    if (CONFIG.comingSoon === true) {
+      $('headline').textContent = '季後賽機率';
+      $('subhead').textContent = '中職賽季引擎逐場模擬與各隊季後賽晉級機率（公開版整理中）。';
+      $('demo-notice').classList.add('hidden');
+      $('progress').classList.add('hidden');
+      $('content').classList.add('hidden');
+      $('coming-soon').classList.remove('hidden');
+      const setUpdatedNull = () => {
+        if (window.VBGSite && typeof window.VBGSite.setUpdated === 'function') {
+          window.VBGSite.setUpdated(null);
+        }
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setUpdatedNull);
+      else setUpdatedNull();
+      return;
+    }
     try {
       if (!useSheet) $('demo-notice').classList.remove('hidden');
       const raw = await loadData();
