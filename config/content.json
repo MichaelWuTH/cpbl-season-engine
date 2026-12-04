@@ -158,15 +158,42 @@
     "platforms": {
       "SoundOn": "https://player.soundon.fm/p/d43ba3e2-38bb-40d2-a11b-44dc69dd3d02",
       "Apple Podcasts": "https://podcasts.apple.com/tw/podcast/id1753704082",
-      "Spotify": "https://open.spotify.com/show/6OlucEH8uRVuiWH31VbuFR"
+      "Spotify": "https://open.spotify.com/show/6OlucEH8uRVuiWH31VbuFR",
+      "KKBOX": "https://kkbox.fm/0t0iRd"
     },
     "latest": 5
   },
   "columns": {
-    "_說明": "運動視界沒有作者 RSS（只有全站 /feed，約 50 篇、涵蓋 3～4 天）；文章頁對腳本回 403，無法自動補標題。依 C11 改用手動清單，網址、標題、日期都手填。",
+    "_說明": "運動視界沒有作者 RSS，文章頁與搜尋頁對腳本與自動化瀏覽器都擋（Cloudflare 驗證）。標題、日期取自 Drive「文章總表」；url 需手動從運動視界貼上，url 空白的不會顯示。",
     "siteFeed": "https://www.sportsv.net/feed",
     "authorName": "",
-    "manual": [],
+    "manual": [
+      {
+        "date": "2026-11-28",
+        "title": "中職球合格卻不比國際賽飛？",
+        "url": ""
+      },
+      {
+        "date": "2026-11-25",
+        "title": "勝投王該不該拿掉",
+        "url": ""
+      },
+      {
+        "date": "2026-11-15",
+        "title": "從江坤宇與中線學長軌跡，來看張仁瑋與張士綸的薪情如何",
+        "url": ""
+      },
+      {
+        "date": "2026-11-12",
+        "title": "完美的裁判不存在，但有些球迷只接受完美",
+        "url": ""
+      },
+      {
+        "date": "2026-10-30",
+        "title": "中信兄弟積極爭取陳重羽是一箭多雕的好操作",
+        "url": ""
+      }
+    ],
     "latest": 5
   },
   "_members說明": "2026 各隊成員名字，來源：Drive「啦啦隊總表」2026PS/DB/RKG/FA/UG/WS 分頁（2026-12-02 讀取）。已去掉常見詞、6 字以內英文暱稱、兩隊同名（瑄瑄），被拿掉的列在 _membersDropped。每年換人時更新這裡。",

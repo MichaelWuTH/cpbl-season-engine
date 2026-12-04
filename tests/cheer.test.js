@@ -159,3 +159,35 @@ const REAL_CFG_TABLE = [
 for (const [name, video, want] of REAL_CFG_TABLE) {
   test('真實設定｜' + name, () => assert.equal(C.classify(video, REAL_CFG), want));
 }
+
+/* 切片 5b：總觀看數排行。top(ranked, { sort: 'views' }) 依總觀看數排序；同分比日均觀看，再同分比 id。 */
+const R = (id, team, views, dailyViews) => ({ id, team, views, dailyViews });
+const RANKED = [ // 已依日均排序（buildRanking 的輸出順序）
+  R('d1', '中信兄弟', 3000, 500),
+  R('d2', '味全龍', 9000, 300),
+  R('d3', '中信兄弟', 9000, 200),
+  R('d4', C.LEAGUE, 12000, 150),
+  R('d5', '味全龍', 500, 100),
+];
+test('總觀看排行｜不給 sort 時維持日均順序（相容舊行為）', () => {
+  assert.deepEqual(C.top(RANKED, {}).map((r) => r.id), ['d1', 'd2', 'd3', 'd4', 'd5']);
+});
+test('總觀看排行｜sort=views 依總觀看數由高到低；同為 9000 時日均 300 的 d2 排在 200 的 d3 前', () => {
+  assert.deepEqual(C.top(RANKED, { sort: 'views' }).map((r) => r.id), ['d4', 'd2', 'd3', 'd1', 'd5']);
+});
+test('總觀看排行｜名次 rank 依新順序從 1 重編', () => {
+  assert.deepEqual(C.top(RANKED, { sort: 'views' }).map((r) => r.rank), [1, 2, 3, 4, 5]);
+});
+test('總觀看排行｜可與球隊篩選、limit 並用；聯盟類不進球隊榜', () => {
+  assert.deepEqual(C.top(RANKED, { sort: 'views', team: '中信兄弟' }).map((r) => r.id), ['d3', 'd1']);
+  assert.deepEqual(C.top(RANKED, { sort: 'views', limit: 2 }).map((r) => r.id), ['d4', 'd2']);
+});
+test('總觀看排行｜總觀看與日均都同分時比 id（字典序小的在前）', () => {
+  const tie = [R('zz', '味全龍', 100, 10), R('aa', '味全龍', 100, 10)];
+  assert.deepEqual(C.top(tie, { sort: 'views' }).map((r) => r.id), ['aa', 'zz']);
+});
+test('總觀看排行｜不修改輸入陣列的順序', () => {
+  const copy = RANKED.map((r) => r.id);
+  C.top(RANKED, { sort: 'views' });
+  assert.deepEqual(RANKED.map((r) => r.id), copy);
+});
