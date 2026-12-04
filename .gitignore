@@ -8,3 +8,6 @@ node_modules/
 *.log
 ~$*
 /_site/
+
+# 回測逐場明細含比分，屬原始資料，只留本機
+/reports/*.json
