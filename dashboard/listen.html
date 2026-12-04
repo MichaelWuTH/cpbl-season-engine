@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podcast 與專欄｜中職生態系</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Noto+Sans+TC:wght@400;500;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/vbg.css?v=2">
+<style>
+  /* 共用的色彩、字型、導覽列與頁尾在 shared/vbg.css；這裡只放連結頁自己的版面 */
+  header.page h1 { overflow-wrap: break-word; }
+  #load-error { margin-top: var(--s1); }
+  section[id] { scroll-margin-top: var(--s3); }
+  #podcast { margin-top: var(--s4); }
+
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--stitch-red); outline-offset: 2px; }
+
+  /* 區段標題 */
+  .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s1); margin-bottom: var(--s2); }
+  .sec-head h2 { margin: 0; }
+  .sec-head .caption { margin: 0; }
+
+  /* 按鈕列（收聽平台、看這份數據） */
+  .btn-row { display: flex; flex-wrap: wrap; gap: var(--s1); }
+
+  /* 狀態卡（比照 cheer.html，資料卡圓角 12px） */
+  .status-box { padding: var(--s3); border: 1.5px solid var(--ink); border-radius: 12px; background: var(--surface-tint); }
+  .status-box p { margin: 0 0 var(--s2); }
+
+  /* 集數與專欄清單 */
+  .entry-list { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--ink); }
+  .entry-item { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: var(--s2); align-items: baseline; padding: var(--s2) 0; border-bottom: 1px solid var(--hairline); }
+  .entry-date { font: 500 13px/22px var(--mono); font-variant-numeric: tabular-nums; color: var(--ink-muted); white-space: nowrap; }
+  .entry-link { display: block; min-width: 0; font: 700 15px/22px var(--sans); color: var(--ink); text-decoration: none; overflow-wrap: anywhere; word-break: break-word; }
+  .entry-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .entry-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; }
+
+  @media (max-width: 480px) {
+    .status-box { padding: var(--s2); }
+    .entry-item { grid-template-columns: 1fr; gap: 4px; padding: var(--s2) 0; }
+    .entry-date { font-size: 12px; line-height: 18px; }
+    .entry-link { font-size: 14px; line-height: 20px; }
+  }
+</style>
+</head>
+<body>
+<nav id="sitenav"></nav>
+<main>
+  <header class="page">
+    <p class="eyebrow">中職生態系｜Podcast 與專欄</p>
+    <h1 id="headline">聽我們聊中職：聽~棒賽的聲音！Voice of Baseball Game</h1>
+    <p class="sub" id="subhead">兩位工程師用數據聊台灣棒球，每週五更新。</p>
+    <p class="sub err hidden" id="load-error" role="alert"></p>
+  </header>
+
+  <section id="podcast" aria-label="收聽平台">
+    <div class="sec-head">
+      <h2>收聽平台</h2>
+      <p class="caption">前往任一平台訂閱與收聽</p>
+    </div>
+    <div class="btn-row" id="platform-list">
+      <a class="btn primary" href="https://player.soundon.fm/p/d43ba3e2-38bb-40d2-a11b-44dc69dd3d02" target="_blank" rel="noopener noreferrer">SoundOn</a>
+      <a class="btn" href="https://podcasts.apple.com/tw/podcast/id1753704082" target="_blank" rel="noopener noreferrer">Apple Podcasts</a>
+      <a class="btn" href="https://open.spotify.com/show/6OlucEH8uRVuiWH31VbuFR" target="_blank" rel="noopener noreferrer">Spotify</a>
+    </div>
+  </section>
+
+  <section id="episodes" aria-label="最新 5 集">
+    <div class="sec-head">
+      <h2>最新 5 集</h2>
+      <p class="caption">點擊標題另開分頁收聽</p>
+    </div>
+    <p class="caption" id="episodes-loading">正在載入最新集數…</p>
+    <ol class="entry-list hidden" id="episode-list"></ol>
+    <div class="status-box hidden" id="episodes-empty" role="status">
+      <p>集數清單暫時無法更新</p>
+      <a class="btn primary" id="episodes-soundon" href="https://player.soundon.fm/p/d43ba3e2-38bb-40d2-a11b-44dc69dd3d02" target="_blank" rel="noopener noreferrer">前往 SoundOn 收聽</a>
+    </div>
+  </section>
+
+  <section id="columns" aria-label="最新 5 篇專欄">
+    <div class="sec-head">
+      <h2>最新 5 篇專欄</h2>
+      <p class="caption">運動視界專欄文章</p>
+    </div>
+    <p class="caption" id="columns-loading">正在載入專欄清單…</p>
+    <ol class="entry-list hidden" id="column-list"></ol>
+    <div class="status-box hidden" id="columns-empty" role="status">
+      <p>專欄清單整理中，先到運動視界看最新文章</p>
+      <a class="btn" href="https://www.sportsv.net/" target="_blank" rel="noopener noreferrer">前往運動視界</a>
+    </div>
+  </section>
+
+  <section id="data-links" aria-label="看這份數據">
+    <div class="sec-head">
+      <h2>看這份數據</h2>
+      <p class="caption">回到儀表板查看最新數據</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn" href="index.html">季後賽機率</a>
+      <a class="btn" href="cheer.html">啦啦隊影片排行</a>
+    </div>
+  </section>
+
+  <footer class="site" id="sitefooter">
+    <p class="caption">集數清單來自 SoundOn RSS，每日更新；專欄清單為手動整理。</p>
+  </footer>
+</main>
+
+<script src="shared/site.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+
+  const FALLBACK_TITLE = '聽~棒賽的聲音！Voice of Baseball Game';
+  const FALLBACK_PLATFORMS = {
+    'SoundOn': 'https://player.soundon.fm/p/d43ba3e2-38bb-40d2-a11b-44dc69dd3d02',
+    'Apple Podcasts': 'https://podcasts.apple.com/tw/podcast/id1753704082',
+    'Spotify': 'https://open.spotify.com/show/6OlucEH8uRVuiWH31VbuFR',
+  };
+  const MAX_ITEMS = 5;
+  const $ = (id) => document.getElementById(id);
+
+  function h(tag, attrs, text) {
+    const n = document.createElement(tag);
+    for (const k in attrs || {}) {
+      if (attrs[k] !== undefined && attrs[k] !== null) n.setAttribute(k, attrs[k]);
+    }
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  function safeHttpUrl(url) {
+    if (typeof url !== 'string') return '';
+    const trimmed = url.trim();
+    return /^https?:\/\//i.test(trimmed) ? trimmed : '';
+  }
+
+  /** 日期顯示 YYYY-MM-DD；若是 ISO 時間則以台北時間格式化 */
+  function fmtDate(raw) {
+    if (typeof raw === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.trim())) {
+      return raw.trim();
+    }
+    const t = Date.parse(raw);
+    if (Number.isNaN(t)) return '—';
+    const d = new Date(t + 8 * 3600e3);
+    const p2 = (n) => String(n).padStart(2, '0');
+    return d.getUTCFullYear() + '-' + p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate());
+  }
+
+  function renderPlatforms(platformsObj) {
+    const source = platformsObj && typeof platformsObj === 'object' ? platformsObj : FALLBACK_PLATFORMS;
+    const entries = Object.entries(source).filter(([, url]) => Boolean(safeHttpUrl(url)));
+    const list = entries.length > 0 ? entries : Object.entries(FALLBACK_PLATFORMS);
+
+    const nodes = list.map(([name, url], idx) => h('a', {
+      class: idx === 0 ? 'btn primary' : 'btn',
+      href: safeHttpUrl(url),
+      target: '_blank',
+      rel: 'noopener noreferrer',
+    }, name));
+    $('platform-list').replaceChildren(...nodes);
+
+    const soundOnUrl = safeHttpUrl(source.SoundOn) || FALLBACK_PLATFORMS.SoundOn;
+    $('episodes-soundon').setAttribute('href', soundOnUrl);
+  }
+
+  function renderEntries(listEl, emptyEl, loadingEl, items, urlKey) {
+    loadingEl.classList.add('hidden');
+    const valid = Array.isArray(items) ? items.slice(0, MAX_ITEMS) : [];
+    if (valid.length === 0) {
+      listEl.replaceChildren();
+      listEl.classList.add('hidden');
+      emptyEl.classList.remove('hidden');
+      return;
+    }
+
+    const rows = valid.map((item) => {
+      const li = h('li', { class: 'entry-item' });
+      li.appendChild(h('span', { class: 'entry-date' }, fmtDate(item && item.date)));
+
+      const titleText = (item && item.title ? String(item.title) : '').trim() || '（無標題）';
+      const href = safeHttpUrl(item && item[urlKey]);
+      if (href) {
+        const a = h('a', {
+          class: 'entry-link',
+          href: href,
+          target: '_blank',
+          rel: 'noopener noreferrer',
+          title: titleText,
+        });
+        a.appendChild(h('span', { class: 'entry-title' }, titleText));
+        li.appendChild(a);
+      } else {
+        const span = h('span', { class: 'entry-link', title: titleText });
+        span.appendChild(h('span', { class: 'entry-title' }, titleText));
+        li.appendChild(span);
+      }
+      return li;
+    });
+
+    listEl.replaceChildren(...rows);
+    listEl.classList.remove('hidden');
+    emptyEl.classList.add('hidden');
+  }
+
+  function setUpdatedSafe(updatedAt) {
+    if (window.VBGSite && typeof window.VBGSite.setUpdated === 'function') {
+      window.VBGSite.setUpdated(updatedAt || null);
+    }
+  }
+
+  function scrollToHashTarget() {
+    if (!location.hash || location.hash.length < 2) return;
+    try {
+      const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (target) target.scrollIntoView();
+    } catch (e) {}
+  }
+
+  function showError(message) {
+    $('load-error').textContent = message;
+    $('load-error').classList.remove('hidden');
+    renderPlatforms(FALLBACK_PLATFORMS);
+    renderEntries($('episode-list'), $('episodes-empty'), $('episodes-loading'), [], 'link');
+    renderEntries($('column-list'), $('columns-empty'), $('columns-loading'), [], 'url');
+    setUpdatedSafe(null);
+    scrollToHashTarget();
+  }
+
+  async function main() {
+    try {
+      const res = await fetch('data/listen.json');
+      if (!res.ok) throw new Error('讀取 data/listen.json 失敗（HTTP ' + res.status + '）。');
+      let data;
+      try {
+        data = await res.json();
+      } catch (parseErr) {
+        throw new Error('data/listen.json 格式錯誤，無法解析 JSON。');
+      }
+      if (
+        !data || typeof data !== 'object' ||
+        !data.podcast || typeof data.podcast !== 'object' ||
+        !Array.isArray(data.podcast.episodes) ||
+        !Array.isArray(data.columns)
+      ) {
+        throw new Error('data/listen.json 格式錯誤（缺少 podcast、episodes 或 columns 欄位）。');
+      }
+
+      const showTitle = (typeof data.podcast.title === 'string' && data.podcast.title.trim())
+        ? data.podcast.title.trim()
+        : FALLBACK_TITLE;
+      $('headline').textContent = '聽我們聊中職：' + showTitle;
+
+      renderPlatforms(data.podcast.platforms);
+      renderEntries($('episode-list'), $('episodes-empty'), $('episodes-loading'), data.podcast.episodes, 'link');
+      renderEntries($('column-list'), $('columns-empty'), $('columns-loading'), data.columns, 'url');
+      setUpdatedSafe(data.updatedAt || null);
+      scrollToHashTarget();
+    } catch (e) {
+      showError('資料讀取失敗：' + (e && e.message ? e.message : String(e)) + '（若在本機檢視，請以 HTTP 伺服器開啟，勿使用 file://）。');
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', main);
+  else main();
+})();
+</script>
+</body>
+</html>

@@ -41,6 +41,7 @@ header.page { border-bottom: 2px solid var(--ink); padding-bottom: var(--s3); }
 .sitenav a.tab:hover { color: var(--ink); }
 .sitenav a.tab[aria-current="page"] { color: var(--ink); font-weight: 700; border-bottom-color: var(--stitch-red); }
 @media (max-width: 480px) { .sitenav .in { padding: 0 var(--s2); gap: var(--s2); } }
+@media (max-width: 480px) { .sitenav .brand { display: none; } }
 
 /* 導流入口：指向 VBG Podcast 與運動視界專欄 */
 .gateway { display: flex; flex-wrap: wrap; gap: var(--s1); }

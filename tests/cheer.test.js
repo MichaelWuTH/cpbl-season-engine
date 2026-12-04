@@ -137,3 +137,25 @@ test('排序｜不改動輸入的影片物件', () => {
   C.buildRanking(input, CFG, NOW);
   assert.equal(JSON.stringify(input), snapshot);
 });
+
+/* 真實設定（config/content.json）：排除非跳舞內容與賽後表演，同時確認正常跳舞影片沒有被誤傷 */
+const fs = require('node:fs');
+const path = require('node:path');
+const REAL_CFG = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'config', 'content.json'), 'utf8'));
+
+const REAL_CFG_TABLE = [
+  ['排除：去你家蹭一下（樂天）', v('rc_ex1', 'UC93Ws4xytT8SawPOePIgqlQ', '【去你家蹭一下】首次開箱韓援宿舍閨房！#金佳垠 #廉世彬 #高佳彬 #籃籃 #aby'), null],
+  ['排除：台北龍總玩 EP5（味全）', v('rc_ex2', 'UCz7KmzFeewFNZDVoRdM5I_Q', '【台北龍總玩EP5】誰是南京復興站的下午茶霸主？權喜原 vs 菲菲征服上班族的胃！'), null],
+  ['排除：UG生活FUN送中 S2 EP19（統一）', v('rc_ex3', 'UC1tHuRanhZ8i4fEKSNhhNJQ', '【UG生活FUN送中】S2 EP19 | 進擊的匹克球女神 | Unigirls | UG女孩'), null],
+  ['排除：UG生活FUN送中 S2 E13（統一）', v('rc_ex4', 'UC1tHuRanhZ8i4fEKSNhhNJQ', '【UG生活FUN送中】S2 E13 | 趙娟週一日釣蝦生存戰 | Unigirls | UG女孩'), null],
+  ['排除：UG生活FUN送中 S2 EP18（統一）', v('rc_ex5', 'UC1tHuRanhZ8i4fEKSNhhNJQ', '【UG生活FUN送中】S2 EP18 | UG Give Me Five再出擊！(下) | Unigirls | UG女孩'), null],
+  ['排除：9/26 賽後表演（台鋼）', v('rc_ex6', 'UCVBlrH9PZRWtgrfcrjmXZMA', '【9/26賽後】Wing Stars表演：#安芝儇'), null],
+  ['排除：9/25 賽後表演（台鋼）', v('rc_ex7', 'UCVBlrH9PZRWtgrfcrjmXZMA', '【9/25賽後】Wing Stars表演：#安芝儇 〈我只在乎你〉'), null],
+  ['保留：9/27 賽前開場表演（台鋼）', v('rc_ok1', 'UCVBlrH9PZRWtgrfcrjmXZMA', '【9/27賽前】Wing Stars 開場表演〈NOBODY〉'), '台鋼雄鷹'],
+  ['保留：小龍女開場舞蹈（味全）', v('rc_ok2', 'UCz7KmzFeewFNZDVoRdM5I_Q', '【2026台灣大賽嗨賴】10/18 G2 小龍女全新單曲首發！帶來精彩的開場舞蹈✨'), '味全龍'],
+  ['保留：富邦五公主合體中場舞（富邦）', v('rc_ok3', 'UCRMJiV43bd2w-g9olgC7zhA', '09/28 富邦五公主 #南珉貞 #李雅英 #李珠珢 #李晧禎 #朴星垠 合體中場舞 你可以不看嗎?'), '富邦悍將'],
+  ['保留：邊荷律、Saya 中場舞（兄弟）', v('rc_ok4', 'UCMNRAapvcYtQks_QmfiTGkA', '【易遊網爪嗨賴】09/19 甜度破表！邊荷律、Saya 帶來超精彩中場舞！CTBC Brothers 中信兄弟'), '中信兄弟'],
+];
+for (const [name, video, want] of REAL_CFG_TABLE) {
+  test('真實設定｜' + name, () => assert.equal(C.classify(video, REAL_CFG), want));
+}

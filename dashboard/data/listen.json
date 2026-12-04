@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-03T13:46:24.124Z",
+ "updatedAt": "2026-12-04T12:08:59.332Z",
  "podcast": {
   "title": "聽~棒賽的聲音！Voice of Baseball Game",
   "platforms": {
@@ -7,8 +7,13 @@
    "Apple Podcasts": "https://podcasts.apple.com/tw/podcast/id1753704082",
    "Spotify": "https://open.spotify.com/show/6OlucEH8uRVuiWH31VbuFR"
   },
-  "updatedAt": "2026-12-03T13:46:24.124Z",
+  "updatedAt": "2026-12-04T12:08:59.332Z",
   "episodes": [
+   {
+    "title": "EP126 明年 ABS 真的準備好了嗎？順便從數據看季後賽保送與上壘到底有多重要",
+    "link": "https://player.soundon.fm/p/d43ba3e2-38bb-40d2-a11b-44dc69dd3d02/episodes/aa46e649-0169-4b09-96cf-66cedae3e99f",
+    "date": "2026-12-04"
+   },
    {
     "title": "EP125 從 U23 第四名到亞冠賽抗日韓：年輕小將表現總體檢，未來國家隊拼圖浮現？",
     "link": "https://player.soundon.fm/p/d43ba3e2-38bb-40d2-a11b-44dc69dd3d02/episodes/cc0a10a8-a6c8-470a-a469-ac16fcb08e7e",
@@ -28,11 +33,6 @@
     "title": "EP122 亞冠賽撞期 U23 世界盃！中華隊分兵名單大體檢，棒協與中職這次居然沒吵架？",
     "link": "https://player.soundon.fm/p/d43ba3e2-38bb-40d2-a11b-44dc69dd3d02/episodes/8475b7da-5bfe-4308-b66b-4abddb8effa4",
     "date": "2026-11-06"
-   },
-   {
-    "title": "EP121 龍象大戰G1-G6深度回顧：道歉野球、王順和該不該撲、小可愛盜三壘與兄弟土投防線潰堤",
-    "link": "https://player.soundon.fm/p/d43ba3e2-38bb-40d2-a11b-44dc69dd3d02/episodes/cbafa0be-da66-444f-ab32-6b1cebe3eab2",
-    "date": "2026-10-30"
    }
   ]
  },
