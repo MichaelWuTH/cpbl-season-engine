@@ -1,13 +1,14 @@
 {
- "updatedAt": "2026-12-04T12:08:59.332Z",
+ "updatedAt": "2026-12-04T12:50:36.102Z",
  "podcast": {
   "title": "聽~棒賽的聲音！Voice of Baseball Game",
   "platforms": {
    "SoundOn": "https://player.soundon.fm/p/d43ba3e2-38bb-40d2-a11b-44dc69dd3d02",
    "Apple Podcasts": "https://podcasts.apple.com/tw/podcast/id1753704082",
-   "Spotify": "https://open.spotify.com/show/6OlucEH8uRVuiWH31VbuFR"
+   "Spotify": "https://open.spotify.com/show/6OlucEH8uRVuiWH31VbuFR",
+   "KKBOX": "https://kkbox.fm/0t0iRd"
   },
-  "updatedAt": "2026-12-04T12:08:59.332Z",
+  "updatedAt": "2026-12-04T12:50:36.102Z",
   "episodes": [
    {
     "title": "EP126 明年 ABS 真的準備好了嗎？順便從數據看季後賽保送與上壘到底有多重要",
@@ -36,5 +37,31 @@
    }
   ]
  },
- "columns": []
+ "columns": [
+  {
+   "date": "2026-11-28",
+   "title": "中職球合格卻不比國際賽飛？",
+   "url": "https://www.sportsv.net/articles/129664"
+  },
+  {
+   "date": "2026-11-25",
+   "title": "勝投王該不該拿掉",
+   "url": "https://www.sportsv.net/articles/129627"
+  },
+  {
+   "date": "2026-11-15",
+   "title": "從江坤宇與中線學長軌跡，來看張仁瑋與張士綸的薪情如何",
+   "url": "https://www.sportsv.net/articles/129464"
+  },
+  {
+   "date": "2026-11-12",
+   "title": "完美的裁判不存在，但有些球迷只接受完美",
+   "url": "https://www.sportsv.net/articles/129438"
+  },
+  {
+   "date": "2026-10-30",
+   "title": "中信兄弟積極爭取陳重羽是一箭多雕的好操作",
+   "url": "https://www.sportsv.net/articles/129277"
+  }
+ ]
 }

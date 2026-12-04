@@ -84,11 +84,18 @@
     return out;
   }
 
-  /** 總榜（不給 team）或單一隊伍的前 N 名，名次從 1 起算。聯盟類只出現在總榜。 */
+  /** 總榜（不給 team）或單一隊伍的前 N 名，名次從 1 起算。聯盟類只出現在總榜；sort='views' 依總觀看數排序。 */
   function top(ranked, opts) {
     const o = opts || {};
     const limit = o.limit || DEFAULT_LIMIT;
-    const pool = o.team ? ranked.filter((r) => r.team === o.team && r.team !== LEAGUE) : ranked;
+    const pool = o.team ? ranked.filter((r) => r.team === o.team && r.team !== LEAGUE) : ranked.slice();
+    if (o.sort === 'views') {
+      pool.sort((a, b) =>
+        (Number(b.views) || 0) - (Number(a.views) || 0) ||
+        (Number(b.dailyViews) || 0) - (Number(a.dailyViews) || 0) ||
+        (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
+      );
+    }
     return pool.slice(0, limit).map((r, i) => Object.assign({}, r, { rank: i + 1 }));
   }
 

@@ -64,6 +64,7 @@
       <a class="btn primary" href="https://player.soundon.fm/p/d43ba3e2-38bb-40d2-a11b-44dc69dd3d02" target="_blank" rel="noopener noreferrer">SoundOn</a>
       <a class="btn" href="https://podcasts.apple.com/tw/podcast/id1753704082" target="_blank" rel="noopener noreferrer">Apple Podcasts</a>
       <a class="btn" href="https://open.spotify.com/show/6OlucEH8uRVuiWH31VbuFR" target="_blank" rel="noopener noreferrer">Spotify</a>
+      <a class="btn" href="https://kkbox.fm/0t0iRd" target="_blank" rel="noopener noreferrer">KKBOX</a>
     </div>
   </section>
 
@@ -119,7 +120,9 @@
     'SoundOn': 'https://player.soundon.fm/p/d43ba3e2-38bb-40d2-a11b-44dc69dd3d02',
     'Apple Podcasts': 'https://podcasts.apple.com/tw/podcast/id1753704082',
     'Spotify': 'https://open.spotify.com/show/6OlucEH8uRVuiWH31VbuFR',
+    'KKBOX': 'https://kkbox.fm/0t0iRd',
   };
+  const FILE_PROTOCOL_MSG = '這個頁面要透過網頁伺服器開啟才讀得到資料。請在專案資料夾執行 python -m http.server 8765，再用瀏覽器開 http://localhost:8765/dashboard/listen.html。';
   const MAX_ITEMS = 5;
   const $ = (id) => document.getElementById(id);
 
@@ -231,8 +234,12 @@
   }
 
   async function main() {
+    if (location.protocol === 'file:') {
+      showError(FILE_PROTOCOL_MSG);
+      return;
+    }
     try {
-      const res = await fetch('data/listen.json');
+      const res = await fetch('data/listen.json', { cache: 'no-cache' });
       if (!res.ok) throw new Error('讀取 data/listen.json 失敗（HTTP ' + res.status + '）。');
       let data;
       try {
@@ -260,7 +267,7 @@
       setUpdatedSafe(data.updatedAt || null);
       scrollToHashTarget();
     } catch (e) {
-      showError('資料讀取失敗：' + (e && e.message ? e.message : String(e)) + '（若在本機檢視，請以 HTTP 伺服器開啟，勿使用 file://）。');
+      showError('資料讀取失敗：' + (e && e.message ? e.message : String(e)));
     }
   }
 

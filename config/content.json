@@ -164,34 +164,34 @@
     "latest": 5
   },
   "columns": {
-    "_說明": "運動視界沒有作者 RSS，文章頁與搜尋頁對腳本與自動化瀏覽器都擋（Cloudflare 驗證）。標題、日期取自 Drive「文章總表」；url 需手動從運動視界貼上，url 空白的不會顯示。",
+    "_說明": "運動視界沒有作者 RSS，文章頁與搜尋頁對腳本與自動化瀏覽器都擋（Cloudflare 驗證）。標題、日期取自 Drive「文章總表」，網址由使用者手動提供；url 空白的不會顯示。",
     "siteFeed": "https://www.sportsv.net/feed",
     "authorName": "",
     "manual": [
       {
         "date": "2026-11-28",
         "title": "中職球合格卻不比國際賽飛？",
-        "url": ""
+        "url": "https://www.sportsv.net/articles/129664"
       },
       {
         "date": "2026-11-25",
         "title": "勝投王該不該拿掉",
-        "url": ""
+        "url": "https://www.sportsv.net/articles/129627"
       },
       {
         "date": "2026-11-15",
         "title": "從江坤宇與中線學長軌跡，來看張仁瑋與張士綸的薪情如何",
-        "url": ""
+        "url": "https://www.sportsv.net/articles/129464"
       },
       {
         "date": "2026-11-12",
         "title": "完美的裁判不存在，但有些球迷只接受完美",
-        "url": ""
+        "url": "https://www.sportsv.net/articles/129438"
       },
       {
         "date": "2026-10-30",
         "title": "中信兄弟積極爭取陳重羽是一箭多雕的好操作",
-        "url": ""
+        "url": "https://www.sportsv.net/articles/129277"
       }
     ],
     "latest": 5

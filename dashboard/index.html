@@ -166,7 +166,10 @@
       const d = window.CPBL_DEMO;
       return { games: B.fromTable(d.games), batting: B.fromTable(d.batting), pitching: B.fromTable(d.pitching) };
     }
-    const get = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error('讀取資料失敗（HTTP ' + r.status + '）'); return B.parseCsv(await r.text()); };
+    if (location.protocol === 'file:') {
+      throw new Error('這個頁面要透過網頁伺服器開啟才讀得到資料。請在專案資料夾執行 python -m http.server 8765，再用瀏覽器開 http://localhost:8765/dashboard/index.html。');
+    }
+    const get = async (u) => { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw new Error('讀取資料失敗（HTTP ' + r.status + '）'); return B.parseCsv(await r.text()); };
     const three = async (c) => { const [games, batting, pitching] = await Promise.all([get(c.games), get(c.batting), get(c.pitching)]); return { games, batting, pitching }; };
     const cur = await three(src);
     if (CONFIG.prevCsv) cur.prev = await three(CONFIG.prevCsv); // 前一季：當作球員的起始能力值
