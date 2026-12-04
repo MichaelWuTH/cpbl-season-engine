@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>啦啦隊影片排行｜中職生態系</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Noto+Sans+TC:wght@400;500;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/vbg.css?v=1">
+<style>
+  /* 共用的色彩、字型、導覽列與頁尾在 shared/vbg.css；這裡只放排行頁自己的版面 */
+  header.page h1 { overflow-wrap: break-word; }
+
+  button.btn { cursor: pointer; }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--stitch-red); outline-offset: 2px; }
+
+  /* 隊伍篩選列 */
+  .filters { margin-top: var(--s3); }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: var(--s1); }
+  .filter-btn[aria-pressed="true"] { font-weight: 700; }
+
+  /* 載入狀態與空狀態卡 */
+  .status-box { margin-top: var(--s4); padding: var(--s3); border: 1.5px solid var(--ink); border-radius: 12px; background: var(--surface-tint); }
+  .status-box p { margin: 0 0 var(--s2); }
+  .status-box .caption { margin: 0 0 var(--s2); }
+
+  /* 頁內播放器與固定導流入口 */
+  .player-wrap { margin-top: var(--s4); padding: var(--s3); border: 1.5px solid var(--ink); border-radius: 12px; background: var(--surface-tint); }
+  .player-grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: var(--s3); align-items: start; }
+  .player-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; background: var(--surface); border: 1.5px solid var(--ink); }
+  .player-stage iframe { display: block; width: 100%; height: 100%; border: 0; }
+  .player-aside { min-width: 0; display: flex; flex-direction: column; gap: var(--s2); }
+  .player-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s1); }
+  .player-top .eyebrow { margin: 0; }
+  .player-close { padding: 2px var(--s1); font-size: 12px; line-height: 20px; }
+  .player-title { margin: 0; font: 700 18px/26px var(--sans); overflow-wrap: break-word; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .player-meta { margin: 0; font-size: 13px; line-height: 20px; color: var(--ink-muted); overflow-wrap: break-word; }
+  .player-meta .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--ink); }
+  .player-ext { font-size: 13px; line-height: 20px; color: var(--ink-muted); text-decoration: underline; text-underline-offset: 3px; align-self: flex-start; }
+  .player-ext:hover { color: var(--ink); }
+  .player-gateway { padding-top: var(--s2); border-top: 1px solid var(--hairline); }
+  .player-gateway .gw-label { margin: 0 0 var(--s1); font: 700 14px/20px var(--sans); }
+  @media (max-width: 880px) {
+    .player-grid { grid-template-columns: 1fr; gap: var(--s2); }
+    .player-aside { gap: var(--s1); }
+    .player-title { font-size: 16px; line-height: 22px; }
+    .player-gateway { order: -1; padding-top: 0; padding-bottom: var(--s2); border-top: 0; border-bottom: 1px solid var(--hairline); }
+  }
+  @media (max-width: 480px) {
+    .player-wrap { padding: var(--s2); }
+  }
+
+  /* 區段標題 */
+  .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s1); margin-bottom: var(--s2); }
+  .sec-head h2 { margin: 0; }
+  .sec-head .caption { margin: 0; }
+
+  /* 橫條圖（純 CSS，--stitch-red 填色，直角無陰影漸層） */
+  .bar-chart { border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+  .bar-axis { display: grid; grid-template-columns: 28px minmax(0, 220px) minmax(0, 1fr) 76px; gap: var(--s1); align-items: end; padding: var(--s1) 0; border-bottom: 1px solid var(--hairline); font: 500 12px/16px var(--mono); color: var(--ink-muted); }
+  .bar-axis-ticks { display: flex; justify-content: space-between; min-width: 0; font-variant-numeric: tabular-nums; }
+  .bar-axis-unit { text-align: right; white-space: nowrap; }
+  .bar-list { list-style: none; margin: 0; padding: 0; }
+  .bar-item { border-bottom: 1px solid var(--hairline); }
+  .bar-item:last-child { border-bottom: 0; }
+  .bar-row { display: grid; grid-template-columns: 28px minmax(0, 220px) minmax(0, 1fr) 76px; gap: var(--s1); align-items: center; width: 100%; padding: 6px 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+  .bar-row:hover { background: var(--surface-tint); }
+  .bar-row.is-playing { background: var(--surface-tint); }
+  .bar-rank { font: 500 12px/16px var(--mono); font-variant-numeric: tabular-nums; color: var(--ink-muted); text-align: right; padding-right: 4px; }
+  .bar-row.is-playing .bar-rank { color: var(--red-text); font-weight: 700; }
+  .bar-label { min-width: 0; font: 400 13px/18px var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar-row.is-playing .bar-label { font-weight: 700; }
+  .bar-track { position: relative; height: 16px; min-width: 0; border-left: 1px solid var(--hairline); border-right: 1px solid var(--hairline); }
+  .bar-midline { position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: var(--hairline); pointer-events: none; }
+  .bar-fill { position: relative; z-index: 1; display: block; height: 100%; background: var(--stitch-red); border-radius: 0; }
+  .bar-val { font: 500 12px/16px var(--mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  @media (max-width: 680px) {
+    .bar-axis { grid-template-columns: minmax(0, 1fr) 68px; }
+    .bar-axis-spacer { display: none; }
+    .bar-row { grid-template-columns: 24px minmax(0, 1fr) 68px; grid-template-areas: "rank label label" "track track val"; row-gap: 4px; padding: var(--s1) 0; }
+    .bar-rank { grid-area: rank; text-align: left; padding-right: 0; }
+    .bar-label { grid-area: label; }
+    .bar-track { grid-area: track; height: 14px; }
+    .bar-val { grid-area: val; }
+  }
+
+  /* 縮圖榜單 */
+  .rank-list { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--ink); }
+  .rank-item { display: grid; grid-template-columns: 36px 160px minmax(0, 1fr) 108px; gap: var(--s2); align-items: center; padding: var(--s2) 0; border-bottom: 1px solid var(--hairline); }
+  .rank-item.is-playing { background: var(--surface-tint); border-left: 3px solid var(--stitch-red); padding-left: var(--s1); padding-right: var(--s1); }
+  .rank-num { font: 700 20px/24px var(--display); font-variant-numeric: tabular-nums; color: var(--ink-muted); text-align: right; }
+  .rank-item.is-playing .rank-num { color: var(--red-text); }
+  .thumb-act { display: block; padding: 0; border: 1px solid var(--hairline); background: var(--surface-tint); cursor: pointer; text-decoration: none; overflow: hidden; }
+  .thumb-act img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 0; }
+  .v-info { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .v-title-act { display: block; padding: 0; border: 0; background: transparent; color: var(--ink); font: 700 15px/22px var(--sans); text-align: left; text-decoration: none; cursor: pointer; overflow-wrap: anywhere; word-break: break-word; }
+  .v-title-act:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .v-title-text { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; }
+  .v-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--s1); font-size: 13px; line-height: 20px; color: var(--ink-muted); min-width: 0; }
+  .v-channel { overflow-wrap: anywhere; }
+  .v-date { font-family: var(--mono); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .v-meta .tag { margin-left: 0; }
+  .v-metric { text-align: right; white-space: nowrap; }
+  .v-daily { font: 500 18px/22px var(--mono); font-variant-numeric: tabular-nums; margin: 0; }
+  .v-unit { font: 500 12px/16px var(--sans); color: var(--ink-muted); margin: 2px 0 0; }
+  .v-metric-inline { display: none; font: 500 12px/18px var(--mono); font-variant-numeric: tabular-nums; color: var(--ink); }
+  @media (max-width: 680px) {
+    .rank-item { grid-template-columns: 24px 104px minmax(0, 1fr); gap: var(--s1); align-items: start; padding: var(--s2) 0; }
+    .rank-num { font-size: 16px; line-height: 20px; text-align: left; }
+    .v-title-act { font-size: 14px; line-height: 20px; }
+    .v-meta { font-size: 12px; line-height: 18px; }
+    .v-metric { display: none; }
+    .v-metric-inline { display: inline; }
+  }
+</style>
+</head>
+<body>
+<nav id="sitenav"></nav>
+<main>
+  <header class="page">
+    <p class="eyebrow">中職生態系｜啦啦隊影片排行</p>
+    <h1 id="headline">正在載入啦啦隊影片排行…</h1>
+    <p class="sub" id="subhead">依 7 個中職官方 YouTube 頻道近 90 天日均觀看排序。</p>
+  </header>
+
+  <div class="filters hidden" id="filters">
+    <div class="filter-bar" id="filter-bar" role="group" aria-label="隊伍篩選"></div>
+  </div>
+
+  <section class="player-wrap hidden" id="player-section" aria-label="影片播放器">
+    <div class="player-grid">
+      <div class="player-stage" id="player-stage"></div>
+      <div class="player-aside">
+        <div class="player-top">
+          <p class="eyebrow" id="player-badge">正在播放</p>
+          <button type="button" class="btn player-close" id="player-close" aria-label="關閉播放器">關閉</button>
+        </div>
+        <h2 class="player-title" id="player-title"></h2>
+        <p class="player-meta" id="player-meta"></p>
+        <a class="player-ext" id="player-ext" target="_blank" rel="noopener noreferrer">在 YouTube 開啟 ↗</a>
+        <div class="player-gateway" id="player-gateway">
+          <p class="gw-label">看完啦啦隊，來聽我們聊中職</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="status-box hidden" id="empty-state" role="status">
+    <p>這隊近 90 天沒有符合條件的影片</p>
+    <p class="caption">候選條件為官方頻道上架 3～90 天的啦啦隊影片。</p>
+    <button type="button" class="btn primary" id="empty-reset">切回總榜</button>
+  </div>
+
+  <div id="content" class="hidden">
+    <section id="chart-section" aria-label="日均觀看橫條圖">
+      <div class="sec-head">
+        <h2 id="chart-title">日均觀看前 20 名</h2>
+        <p class="caption" id="chart-sub">點擊任一橫條即可播放該影片</p>
+      </div>
+      <div class="bar-chart" id="bar-chart"></div>
+      <p class="caption">橫條長度代表日均觀看（觀看數 ÷ 上架天數），不含上架未滿 3 天或超過 90 天的影片。</p>
+    </section>
+
+    <section id="list-section" aria-label="縮圖榜單">
+      <div class="sec-head">
+        <h2 id="list-title">影片榜單</h2>
+        <p class="caption">點擊縮圖或標題在頁內播放；未開放嵌入的影片會另開 YouTube 頁面。</p>
+      </div>
+      <ol class="rank-list" id="rank-list"></ol>
+    </section>
+  </div>
+
+  <footer class="site" id="sitefooter">
+    <p class="caption">資料來源：7 個中職官方 YouTube 頻道（YouTube Data API），每日更新；日均觀看＝觀看數 ÷ 上架天數，只排上架 3～90 天的影片。</p>
+  </footer>
+</main>
+
+<script src="shared/site.js?v=1"></script>
+<script src="../content/cheer.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+
+  const TEAMS = ['中信兄弟', '統一7-ELEVEn獅', '樂天桃猿', '富邦悍將', '味全龍', '台鋼雄鷹'];
+  const $ = (id) => document.getElementById(id);
+
+  let allRanking = [];
+  let currentTeam = '';
+  let playingId = null;
+
+  function h(tag, attrs, text) {
+    const n = document.createElement(tag);
+    for (const k in attrs || {}) {
+      if (attrs[k] !== undefined && attrs[k] !== null) n.setAttribute(k, attrs[k]);
+    }
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  function thumbUrl(id) {
+    return 'https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/mqdefault.jpg';
+  }
+
+  function embedUrl(id) {
+    return 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
+  }
+
+  function watchUrl(id) {
+    return 'https://www.youtube.com/watch?v=' + encodeURIComponent(id);
+  }
+
+  function fmtInt(n) {
+    const num = Number(n);
+    return Number.isFinite(num) ? Math.round(num).toLocaleString('en-US') : '0';
+  }
+
+  /** 以台北時間顯示上架日期 YYYY-MM-DD */
+  function fmtDate(iso) {
+    const t = Date.parse(iso);
+    if (Number.isNaN(t)) return '—';
+    const d = new Date(t + 8 * 3600e3);
+    const p2 = (n) => String(n).padStart(2, '0');
+    return d.getUTCFullYear() + '-' + p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate());
+  }
+
+  /** 橫條圖座標上限：取整齊數字，讓 0 / 一半 / 上限都易讀 */
+  function niceMax(v) {
+    if (!(v > 0)) return 10;
+    const mag = Math.pow(10, Math.floor(Math.log10(v)));
+    const norm = v / mag;
+    const steps = [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
+    const hit = steps.find((s) => norm <= s) || 10;
+    return hit * mag;
+  }
+
+  /** 從網址 hash 讀取隊伍篩選（例如 #team=味全龍） */
+  function readTeamFromHash() {
+    const raw = (location.hash || '').replace(/^#/, '');
+    if (!raw) return '';
+    for (const part of raw.split('&')) {
+      const idx = part.indexOf('=');
+      if (idx === -1) continue;
+      if (part.slice(0, idx) === 'team') {
+        const val = part.slice(idx + 1);
+        try { return decodeURIComponent(val).trim(); }
+        catch (e) { return val.trim(); }
+      }
+    }
+    return '';
+  }
+
+  function writeTeamToHash(team) {
+    const targetHash = team ? '#team=' + encodeURIComponent(team) : '';
+    try {
+      if (targetHash) history.replaceState(null, '', targetHash);
+      else history.replaceState(null, '', location.pathname + location.search);
+    } catch (e) {
+      location.hash = targetHash;
+    }
+  }
+
+  function mountPlayerGateway() {
+    const box = $('player-gateway');
+    if (!box || box.querySelector('.gateway')) return;
+    if (window.VBGSite && typeof window.VBGSite.gatewayLinks === 'function') {
+      box.appendChild(window.VBGSite.gatewayLinks());
+    }
+  }
+
+  function renderFilters() {
+    const bar = $('filter-bar');
+    const items = [{ label: '總榜', team: '' }].concat(TEAMS.map((t) => ({ label: t, team: t })));
+    bar.replaceChildren(...items.map((it) => {
+      const active = currentTeam === it.team;
+      const btn = h('button', {
+        type: 'button',
+        class: 'btn filter-btn' + (active ? ' primary' : ''),
+        'aria-pressed': active ? 'true' : 'false',
+      }, it.label);
+      btn.addEventListener('click', () => selectTeam(it.team));
+      return btn;
+    }));
+  }
+
+  function selectTeam(team) {
+    currentTeam = team || '';
+    writeTeamToHash(currentTeam);
+    render();
+  }
+
+  function closePlayer() {
+    playingId = null;
+    $('player-stage').replaceChildren();
+    $('player-section').classList.add('hidden');
+    syncPlayingHighlight();
+  }
+
+  function playVideo(item) {
+    if (!item || item.embeddable === false) return;
+    playingId = item.id;
+
+    const iframe = h('iframe', {
+      src: embedUrl(item.id),
+      title: item.title || 'YouTube 影片播放器',
+      allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share',
+      allowfullscreen: '',
+      referrerpolicy: 'strict-origin-when-cross-origin',
+    });
+    $('player-stage').replaceChildren(iframe);
+
+    const scopeLabel = currentTeam ? currentTeam + ' 第 ' + item.rank + ' 名' : '總榜第 ' + item.rank + ' 名';
+    $('player-badge').textContent = '正在播放｜' + scopeLabel;
+    $('player-title').textContent = item.title || '';
+    $('player-title').setAttribute('title', item.title || '');
+
+    const meta = $('player-meta');
+    meta.replaceChildren(
+      document.createTextNode((item.channelName || item.team || '官方頻道') + ' · ' + fmtDate(item.publishedAt) + ' 上架 · 日均 '),
+      h('span', { class: 'mono' }, fmtInt(item.dailyViews)),
+      document.createTextNode(' 次（總計 '),
+      h('span', { class: 'mono' }, fmtInt(item.views)),
+      document.createTextNode('）')
+    );
+
+    $('player-ext').setAttribute('href', watchUrl(item.id));
+    $('player-section').classList.remove('hidden');
+    syncPlayingHighlight();
+
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    $('player-section').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  function syncPlayingHighlight() {
+    document.querySelectorAll('[data-vid]').forEach((el) => {
+      el.classList.toggle('is-playing', Boolean(playingId) && el.getAttribute('data-vid') === playingId);
+    });
+  }
+
+  function renderChart(list) {
+    const maxVal = list.reduce((m, r) => Math.max(m, Number(r.dailyViews) || 0), 0);
+    const ceil = niceMax(maxVal);
+
+    const axis = h('div', { class: 'bar-axis', 'aria-hidden': 'true' });
+    axis.appendChild(h('span', { class: 'bar-axis-spacer' }, '#'));
+    axis.appendChild(h('span', { class: 'bar-axis-spacer' }, '影片'));
+    const ticks = h('div', { class: 'bar-axis-ticks' });
+    ticks.appendChild(h('span', null, '0'));
+    ticks.appendChild(h('span', null, fmtInt(ceil / 2)));
+    ticks.appendChild(h('span', null, fmtInt(ceil)));
+    axis.appendChild(ticks);
+    axis.appendChild(h('span', { class: 'bar-axis-unit' }, '日均觀看'));
+
+    const ul = h('ol', { class: 'bar-list' });
+    list.forEach((item) => {
+      const li = h('li', { class: 'bar-item' });
+      const canEmbed = item.embeddable !== false;
+      const daily = Number(item.dailyViews) || 0;
+      const pct = ceil > 0 ? Math.min(100, (daily / ceil) * 100) : 0;
+
+      const rowAttrs = canEmbed
+        ? { type: 'button', class: 'bar-row', 'data-vid': item.id, 'aria-label': '第 ' + item.rank + ' 名，播放：' + item.title + '，日均觀看 ' + fmtInt(daily) }
+        : { href: watchUrl(item.id), target: '_blank', rel: 'noopener noreferrer', class: 'bar-row', 'data-vid': item.id, 'aria-label': '第 ' + item.rank + ' 名，在 YouTube 觀看：' + item.title + '，日均觀看 ' + fmtInt(daily) };
+      const row = h(canEmbed ? 'button' : 'a', rowAttrs);
+      if (canEmbed) row.addEventListener('click', () => playVideo(item));
+
+      row.appendChild(h('span', { class: 'bar-rank' }, String(item.rank)));
+      const labelPrefix = !currentTeam && item.team ? item.team + '｜' : '';
+      const extMark = canEmbed ? '' : ' ↗';
+      row.appendChild(h('span', { class: 'bar-label', title: item.title }, labelPrefix + (item.title || '') + extMark));
+
+      const track = h('span', { class: 'bar-track', 'aria-hidden': 'true' });
+      track.appendChild(h('span', { class: 'bar-midline' }));
+      const fill = h('span', { class: 'bar-fill' });
+      fill.style.width = pct.toFixed(2) + '%';
+      if (daily > 0) fill.style.minWidth = '2px';
+      track.appendChild(fill);
+      row.appendChild(track);
+
+      row.appendChild(h('span', { class: 'bar-val' }, fmtInt(daily)));
+      li.appendChild(row);
+      ul.appendChild(li);
+    });
+
+    $('bar-chart').replaceChildren(axis, ul);
+  }
+
+  function renderList(list) {
+    const ol = $('rank-list');
+    ol.replaceChildren(...list.map((item) => {
+      const canEmbed = item.embeddable !== false;
+      const li = h('li', { class: 'rank-item', 'data-vid': item.id });
+
+      li.appendChild(h('span', { class: 'rank-num', 'aria-label': '第 ' + item.rank + ' 名' }, String(item.rank)));
+
+      // 縮圖（只放圖片，點擊才載入播放器；不可嵌入則改連 YouTube）
+      const thumbAttrs = canEmbed
+        ? { type: 'button', class: 'thumb-act', 'aria-label': '播放：' + item.title }
+        : { href: watchUrl(item.id), target: '_blank', rel: 'noopener noreferrer', class: 'thumb-act', 'aria-label': '在 YouTube 觀看：' + item.title };
+      const thumbAct = h(canEmbed ? 'button' : 'a', thumbAttrs);
+      if (canEmbed) thumbAct.addEventListener('click', () => playVideo(item));
+      thumbAct.appendChild(h('img', {
+        src: thumbUrl(item.id),
+        alt: '',
+        width: '320',
+        height: '180',
+        loading: 'lazy',
+        decoding: 'async',
+      }));
+      li.appendChild(thumbAct);
+
+      // 標題與中繼資訊
+      const info = h('div', { class: 'v-info' });
+      const titleAttrs = canEmbed
+        ? { type: 'button', class: 'v-title-act', title: item.title }
+        : { href: watchUrl(item.id), target: '_blank', rel: 'noopener noreferrer', class: 'v-title-act', title: item.title };
+      const titleAct = h(canEmbed ? 'button' : 'a', titleAttrs);
+      if (canEmbed) titleAct.addEventListener('click', () => playVideo(item));
+      titleAct.appendChild(h('span', { class: 'v-title-text' }, item.title || ''));
+      info.appendChild(titleAct);
+
+      const meta = h('div', { class: 'v-meta' });
+      meta.appendChild(h('span', { class: 'v-channel' }, item.channelName || item.team || '官方頻道'));
+      meta.appendChild(h('span', { class: 'v-date' }, fmtDate(item.publishedAt)));
+      meta.appendChild(h('span', { class: 'v-metric-inline' }, '日均 ' + fmtInt(item.dailyViews)));
+      if (!canEmbed) {
+        meta.appendChild(h('span', { class: 'tag' }, '在 YouTube 觀看'));
+      }
+      info.appendChild(meta);
+      li.appendChild(info);
+
+      // 桌機右側日均觀看欄
+      const metric = h('div', { class: 'v-metric' });
+      metric.appendChild(h('p', { class: 'v-daily' }, fmtInt(item.dailyViews)));
+      metric.appendChild(h('p', { class: 'v-unit' }, '日均觀看'));
+      li.appendChild(metric);
+
+      return li;
+    }));
+  }
+
+  function render() {
+    renderFilters();
+    const list = window.CheerRank.top(allRanking, currentTeam ? { team: currentTeam } : {});
+    const totalAll = allRanking.length;
+
+    if (list.length === 0) {
+      $('headline').textContent = currentTeam
+        ? currentTeam + '近 90 天沒有符合條件的影片'
+        : '近 90 天沒有符合條件的啦啦隊影片';
+      $('subhead').textContent = '近 90 天候選共 ' + totalAll + ' 支影片；排序依據為日均觀看（觀看數 ÷ 上架天數）。';
+      $('content').classList.add('hidden');
+      $('empty-reset').classList.toggle('hidden', !currentTeam);
+      $('empty-state').classList.remove('hidden');
+      return;
+    }
+
+    $('empty-state').classList.add('hidden');
+    $('content').classList.remove('hidden');
+
+    const top1 = list[0];
+    if (currentTeam) {
+      const teamAllCount = window.CheerRank.top(allRanking, { team: currentTeam, limit: totalAll || 1 }).length;
+      $('headline').textContent = currentTeam + '近 90 天最熱門：〈' + top1.title + '〉';
+      $('subhead').textContent = '近 90 天候選共 ' + totalAll + ' 支，其中 ' + currentTeam + ' ' + teamAllCount + ' 支；以下依日均觀看（觀看數 ÷ 上架天數）排前 ' + list.length + ' 名。';
+      $('chart-title').textContent = currentTeam + '｜日均觀看前 ' + list.length + ' 名';
+      $('list-title').textContent = currentTeam + '｜影片榜單（前 ' + list.length + ' 名）';
+    } else {
+      const leadTeam = top1.team ? top1.team : '';
+      $('headline').textContent = '近 90 天最熱門：' + leadTeam + '〈' + top1.title + '〉';
+      $('subhead').textContent = '近 90 天官方頻道候選共 ' + totalAll + ' 支影片；以下依日均觀看（觀看數 ÷ 上架天數）排總榜前 ' + list.length + ' 名。';
+      $('chart-title').textContent = '總榜｜日均觀看前 ' + list.length + ' 名';
+      $('list-title').textContent = '總榜｜影片榜單（前 ' + list.length + ' 名）';
+    }
+
+    renderChart(list);
+    renderList(list);
+    syncPlayingHighlight();
+  }
+
+  function showError(message) {
+    $('headline').textContent = '無法載入啦啦隊影片排行';
+    $('subhead').textContent = message;
+    $('subhead').classList.add('err');
+    $('filters').classList.add('hidden');
+    $('empty-state').classList.add('hidden');
+    $('content').classList.add('hidden');
+    if (window.VBGSite && typeof window.VBGSite.setUpdated === 'function') {
+      window.VBGSite.setUpdated(null);
+    }
+  }
+
+  async function main() {
+    mountPlayerGateway();
+    $('player-close').addEventListener('click', closePlayer);
+    $('empty-reset').addEventListener('click', () => selectTeam(''));
+    window.addEventListener('hashchange', () => {
+      const next = readTeamFromHash();
+      if (next !== currentTeam) {
+        currentTeam = next;
+        if (allRanking.length > 0 || !$('filters').classList.contains('hidden')) render();
+      }
+    });
+
+    try {
+      if (!window.CheerRank || typeof window.CheerRank.top !== 'function') {
+        throw new Error('排行模組（content/cheer.js）未正確載入。');
+      }
+      const res = await fetch('data/cheer.json');
+      if (!res.ok) throw new Error('讀取 data/cheer.json 失敗（HTTP ' + res.status + '）。');
+      let data;
+      try {
+        data = await res.json();
+      } catch (parseErr) {
+        throw new Error('data/cheer.json 格式錯誤，無法解析 JSON。');
+      }
+      if (!data || typeof data !== 'object' || !Array.isArray(data.ranking)) {
+        throw new Error('data/cheer.json 格式錯誤（缺少 ranking 陣列）。');
+      }
+
+      allRanking = data.ranking;
+      currentTeam = readTeamFromHash();
+      $('filters').classList.remove('hidden');
+      if (window.VBGSite && typeof window.VBGSite.setUpdated === 'function') {
+        window.VBGSite.setUpdated(data.updatedAt || null);
+      }
+      render();
+    } catch (e) {
+      showError('資料讀取失敗：' + (e && e.message ? e.message : String(e)) + '（若在本機檢視，請以 HTTP 伺服器開啟，勿使用 file://）。');
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', main);
+  else main();
+})();
+</script>
+</body>
+</html>
