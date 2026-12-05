@@ -13,7 +13,7 @@
 | C. 第一頁「整理中」 | `dashboard/index.html` | 只加 `comingSoon` 分支 |
 | D. 每日排程 | `.github/workflows/daily.yml` | 新增 |
 
-背景：repo `MichaelWuTH/cpbl-season-engine` 是公開的。第一頁讀的官網逐場 CSV（`data/`）依使用守則不轉貼，所以公開網站上的第一頁先顯示「整理中」，之後另開切片只發布計算結果。
+背景：GitHub 上的 repo 是公開的。第一頁讀的官網逐場 CSV（`data/`）依使用守則不轉貼，所以公開網站上的第一頁先顯示「整理中」，之後另開切片只發布計算結果。
 
 ---
 
