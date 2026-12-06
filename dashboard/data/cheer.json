@@ -1,42 +1,51 @@
 {
- "updatedAt": "2026-12-05T03:21:02.048Z",
+ "updatedAt": "2026-12-06T02:58:45.253Z",
  "channels": {
   "UCMNRAapvcYtQks_QmfiTGkA": {
    "ok": true,
-   "updatedAt": "2026-12-05T03:21:02.048Z"
+   "updatedAt": "2026-12-06T02:58:45.253Z"
   },
   "UC1tHuRanhZ8i4fEKSNhhNJQ": {
    "ok": true,
-   "updatedAt": "2026-12-05T03:21:02.048Z"
+   "updatedAt": "2026-12-06T02:58:45.253Z"
   },
   "UC93Ws4xytT8SawPOePIgqlQ": {
    "ok": true,
-   "updatedAt": "2026-12-05T03:21:02.048Z"
+   "updatedAt": "2026-12-06T02:58:45.253Z"
   },
   "UCRMJiV43bd2w-g9olgC7zhA": {
    "ok": true,
-   "updatedAt": "2026-12-05T03:21:02.048Z"
+   "updatedAt": "2026-12-06T02:58:45.253Z"
   },
   "UCz7KmzFeewFNZDVoRdM5I_Q": {
    "ok": true,
-   "updatedAt": "2026-12-05T03:21:02.048Z"
+   "updatedAt": "2026-12-06T02:58:45.253Z"
   },
   "UCVBlrH9PZRWtgrfcrjmXZMA": {
    "ok": true,
-   "updatedAt": "2026-12-05T03:21:02.048Z"
+   "updatedAt": "2026-12-06T02:58:45.253Z"
   },
   "UCDt9GAqyRzc2e5BNxPrwZrw": {
    "ok": true,
-   "updatedAt": "2026-12-05T03:21:02.048Z"
+   "updatedAt": "2026-12-06T02:58:45.253Z"
   }
  },
  "videos": [
+  {
+   "id": "lOrTJUIHXMQ",
+   "channelId": "UCMNRAapvcYtQks_QmfiTGkA",
+   "title": "【2026】今年又有新NG后竄出？霸主君白今年超強！每年定番女孩片尾NG花絮久等啦~CTBC Brothers 中信兄弟",
+   "publishedAt": "2026-12-05T10:00:07Z",
+   "views": 33902,
+   "embeddable": true,
+   "playlists": []
+  },
   {
    "id": "miqEu01HP94",
    "channelId": "UCMNRAapvcYtQks_QmfiTGkA",
    "title": "【易遊網爪嗨賴】10/21 Passion Sisters開場舞蹈表演，帶來新單曲《Never Stop》。CTBC Brothers 中信兄弟",
    "publishedAt": "2026-10-21T10:38:34Z",
-   "views": 33339,
+   "views": 33374,
    "embeddable": true,
    "playlists": []
   },
@@ -45,7 +54,7 @@
    "channelId": "UCMNRAapvcYtQks_QmfiTGkA",
    "title": "【易遊網爪嗨賴】10/20 在台灣大賽G3賽前，由@PASSIONSISTERS 的開場舞來揭開序幕。CTBC Brothers 中信兄弟",
    "publishedAt": "2026-10-20T10:23:09Z",
-   "views": 25604,
+   "views": 25644,
    "embeddable": true,
    "playlists": []
   },
@@ -54,7 +63,7 @@
    "channelId": "UCMNRAapvcYtQks_QmfiTGkA",
    "title": "【易遊網爪嗨賴】10/12 Passion Sisters帶來開場舞《Never Stop》，為今晚的關鍵戰役揭開序幕。CTBC Brothers 中信兄弟",
    "publishedAt": "2026-10-12T10:36:21Z",
-   "views": 20677,
+   "views": 20700,
    "embeddable": true,
    "playlists": []
   },
@@ -63,7 +72,7 @@
    "channelId": "UCMNRAapvcYtQks_QmfiTGkA",
    "title": "【易遊網爪嗨賴】10/11 Passion Sisters 熱力開跳！季後挑戰賽 G3 賽前帶來精彩演出。CTBC Brothers 中信兄弟",
    "publishedAt": "2026-10-11T09:06:31Z",
-   "views": 11066,
+   "views": 11074,
    "embeddable": true,
    "playlists": []
   },
@@ -72,7 +81,7 @@
    "channelId": "UCMNRAapvcYtQks_QmfiTGkA",
    "title": "【易遊網爪嗨賴】10/09 Passion Sisters在季後挑戰賽G1賽前，帶來精彩的開場舞蹈。CTBC Brothers 中信兄弟",
    "publishedAt": "2026-10-09T09:10:45Z",
-   "views": 18453,
+   "views": 18467,
    "embeddable": true,
    "playlists": []
   },
@@ -81,7 +90,7 @@
    "channelId": "UCMNRAapvcYtQks_QmfiTGkA",
    "title": "【易遊網爪嗨賴】10/05 Passion Sisters帶來開場舞蹈表演—新單曲《Never Stop》。CTBC Brothers 中信兄弟 @PASSIONSISTERS",
    "publishedAt": "2026-10-05T10:42:24Z",
-   "views": 15752,
+   "views": 15775,
    "embeddable": true,
    "playlists": []
   },
@@ -90,7 +99,7 @@
    "channelId": "UCMNRAapvcYtQks_QmfiTGkA",
    "title": "【易遊網爪嗨賴】10/04 Passion Sisters為主場賽事帶來精彩的開場舞蹈表演。CTBC Brothers 中信兄弟",
    "publishedAt": "2026-10-04T09:02:26Z",
-   "views": 23297,
+   "views": 23318,
    "embeddable": true,
    "playlists": []
   },
@@ -99,7 +108,7 @@
    "channelId": "UCMNRAapvcYtQks_QmfiTGkA",
    "title": "【易遊網爪嗨賴】09/28 Passion Sisters全新單曲《Never Stop》，在洲際棒球場首度發表，精彩的開場舞蹈表演。CTBC Brothers 中信兄弟",
    "publishedAt": "2026-09-28T09:10:42Z",
-   "views": 25810,
+   "views": 25826,
    "embeddable": true,
    "playlists": []
   },
@@ -108,7 +117,7 @@
    "channelId": "UCMNRAapvcYtQks_QmfiTGkA",
    "title": "【易遊網爪嗨賴】09/20 中場表演 JJUBI帶來火辣舞蹈，金渡兒特別帶來與中秋節息息相關的「滿月」！CTBC Brothers 中信兄弟",
    "publishedAt": "2026-09-20T08:57:47Z",
-   "views": 30142,
+   "views": 30156,
    "embeddable": true,
    "playlists": []
   },
@@ -117,7 +126,7 @@
    "channelId": "UCMNRAapvcYtQks_QmfiTGkA",
    "title": "【2026】恭喜珮含圓夢成功！！！親手遞球給霞柱🥰CTBC Brothers 中信兄弟",
    "publishedAt": "2026-09-20T01:00:31Z",
-   "views": 43781,
+   "views": 43794,
    "embeddable": true,
    "playlists": []
   },
@@ -126,7 +135,7 @@
    "channelId": "UCMNRAapvcYtQks_QmfiTGkA",
    "title": "【易遊網爪嗨賴】09/19 甜度破表！邊荷律、Saya 帶來超精彩中場舞！CTBC Brothers 中信兄弟",
    "publishedAt": "2026-09-19T10:37:36Z",
-   "views": 84922,
+   "views": 84949,
    "embeddable": true,
    "playlists": []
   },
@@ -135,7 +144,7 @@
    "channelId": "UCMNRAapvcYtQks_QmfiTGkA",
    "title": "【易遊網爪嗨賴】09/18 汶汶驚喜回歸！不哭不哭眼淚是珍珠！PS女孩中場舞由短今、怡琪帶來精彩的表演，同時也迎來神秘嘉賓-汶汶驚喜獻花！CTBC Brothers 中信兄弟",
    "publishedAt": "2026-09-18T12:40:55Z",
-   "views": 82684,
+   "views": 82700,
    "embeddable": true,
    "playlists": []
   },
@@ -144,7 +153,7 @@
    "channelId": "UCMNRAapvcYtQks_QmfiTGkA",
    "title": "【易遊網爪嗨賴】09/17 SSG Landers 啦啦隊性感熱舞，帶動氣氛火熱全場。CTBC Brothers 中信兄弟",
    "publishedAt": "2026-09-17T12:39:32Z",
-   "views": 45062,
+   "views": 45132,
    "embeddable": true,
    "playlists": []
   },
@@ -153,7 +162,7 @@
    "channelId": "UCMNRAapvcYtQks_QmfiTGkA",
    "title": "【易遊網爪嗨賴】09/17 Passion Sisters全新單曲《Never Stop》，精彩賽前演出@PASSIONSISTERS 。CTBC Brothers 中信兄弟",
    "publishedAt": "2026-09-17T10:48:36Z",
-   "views": 81042,
+   "views": 81156,
    "embeddable": true,
    "playlists": []
   },
@@ -162,7 +171,7 @@
    "channelId": "UCMNRAapvcYtQks_QmfiTGkA",
    "title": "【易遊網爪嗨賴】09/17 火熱出擊！SSG Landers 啦啦隊 Ｘ Passion Sisters 合作舞台❤️❤️❤️CTBC Brothers 中信兄弟",
    "publishedAt": "2026-09-17T10:06:52Z",
-   "views": 77225,
+   "views": 77282,
    "embeddable": true,
    "playlists": []
   },
@@ -171,7 +180,7 @@
    "channelId": "UCMNRAapvcYtQks_QmfiTGkA",
    "title": "【易遊網爪嗨賴】09/10 Passion Sisters精彩的中場表演和有趣的中場問答互動。CTBC Brothers 中信兄弟",
    "publishedAt": "2026-09-10T12:18:36Z",
-   "views": 5377,
+   "views": 5381,
    "embeddable": true,
    "playlists": []
   },
@@ -189,34 +198,7 @@
    "channelId": "UCMNRAapvcYtQks_QmfiTGkA",
    "title": "【易遊網爪嗨賴】09/09 Passion Sisters 為主場賽事帶來精彩的開場舞蹈表演。CTBC Brothers 中信兄弟",
    "publishedAt": "2026-09-09T10:31:10Z",
-   "views": 10476,
-   "embeddable": true,
-   "playlists": []
-  },
-  {
-   "id": "HGCo5CWL2LA",
-   "channelId": "UCMNRAapvcYtQks_QmfiTGkA",
-   "title": "【易遊網爪嗨賴】09/06 金渡兒中場小遊戲，擔任關主與觀眾PK互動。CTBC Brothers 中信兄弟",
-   "publishedAt": "2026-09-06T10:51:06Z",
-   "views": 7292,
-   "embeddable": true,
-   "playlists": []
-  },
-  {
-   "id": "b5fbOJtiJDY",
-   "channelId": "UCMNRAapvcYtQks_QmfiTGkA",
-   "title": "【易遊網爪嗨賴】09/06 邊荷律中場仙氣熱舞。CTBC Brothers 中信兄弟",
-   "publishedAt": "2026-09-06T10:41:33Z",
-   "views": 15489,
-   "embeddable": true,
-   "playlists": []
-  },
-  {
-   "id": "JNlL59A8uJ8",
-   "channelId": "UCMNRAapvcYtQks_QmfiTGkA",
-   "title": "【易遊網爪嗨賴】09/06 Passion Sistars於本週末晚間賽前，帶來精彩的牛仔舞蹈。CTBC Brothers 中信兄弟 @PASSIONSISTERS",
-   "publishedAt": "2026-09-06T09:03:35Z",
-   "views": 9561,
+   "views": 10477,
    "embeddable": true,
    "playlists": []
   },
@@ -225,7 +207,7 @@
    "channelId": "UC1tHuRanhZ8i4fEKSNhhNJQ",
    "title": "2026季後賽統一獅主題曲｜ 威震八方｜ UniGirls應援版",
    "publishedAt": "2026-10-08T10:30:05Z",
-   "views": 29855,
+   "views": 29879,
    "embeddable": true,
    "playlists": []
   },
@@ -234,7 +216,7 @@
    "channelId": "UC1tHuRanhZ8i4fEKSNhhNJQ",
    "title": "▍鏞不止步 ｜球迷祝福Round 1 －球迷與UniGirls送給鏞基基哥祝福",
    "publishedAt": "2026-09-21T06:00:39Z",
-   "views": 14903,
+   "views": 14906,
    "embeddable": true,
    "playlists": []
   },
@@ -243,7 +225,7 @@
    "channelId": "UC93Ws4xytT8SawPOePIgqlQ",
    "title": "0928｜大聖Ｘ卉妮 精湛特技超吸睛",
    "publishedAt": "2026-09-28T12:25:38Z",
-   "views": 15213,
+   "views": 15262,
    "embeddable": true,
    "playlists": []
   },
@@ -252,7 +234,7 @@
    "channelId": "UC93Ws4xytT8SawPOePIgqlQ",
    "title": "0928｜猿氣小子Ｘ廉世彬 默契十足雙人舞",
    "publishedAt": "2026-09-28T12:22:11Z",
-   "views": 27694,
+   "views": 27745,
    "embeddable": true,
    "playlists": []
   },
@@ -261,7 +243,7 @@
    "channelId": "UCRMJiV43bd2w-g9olgC7zhA",
    "title": "10/04 整季有你們真好！主場最終戰 #FubonAngels 陪我們跳到最後一刻！",
    "publishedAt": "2026-10-04T09:13:11Z",
-   "views": 23029,
+   "views": 23053,
    "embeddable": true,
    "playlists": []
   },
@@ -270,7 +252,7 @@
    "channelId": "UCRMJiV43bd2w-g9olgC7zhA",
    "title": "10/3 新莊城堡最美風景！#FubonAngels 和#Bonnie 帶來活力滿滿的開場舞表演！",
    "publishedAt": "2026-10-03T09:13:25Z",
-   "views": 24858,
+   "views": 24876,
    "embeddable": true,
    "playlists": []
   },
@@ -279,7 +261,7 @@
    "channelId": "UCRMJiV43bd2w-g9olgC7zhA",
    "title": "10/02 大哥 #李皓禎 珠珠寶貝 #李珠珢 的合作舞台 ! 還加碼閃身步 !",
    "publishedAt": "2026-10-02T12:01:12Z",
-   "views": 81864,
+   "views": 81935,
    "embeddable": true,
    "playlists": []
   },
@@ -288,7 +270,7 @@
    "channelId": "UCRMJiV43bd2w-g9olgC7zhA",
    "title": "10/2 穿上十週年球衣帥氣登場！週五一樣有 FUBON ANGELS 開場表演 !",
    "publishedAt": "2026-10-02T10:36:02Z",
-   "views": 31044,
+   "views": 31075,
    "embeddable": true,
    "playlists": []
   },
@@ -297,7 +279,7 @@
    "channelId": "UCRMJiV43bd2w-g9olgC7zhA",
    "title": "09/30 一起全家旅行趣 ! FUBON ANGELS 先帶你來新莊城堡開心玩 !",
    "publishedAt": "2026-09-30T10:33:59Z",
-   "views": 43069,
+   "views": 43116,
    "embeddable": true,
    "playlists": []
   },
@@ -306,7 +288,7 @@
    "channelId": "UCRMJiV43bd2w-g9olgC7zhA",
    "title": "09/28 富邦五公主 #南珉貞 #李雅英 #李珠珢 #李晧禎 #朴星垠 合體中場舞 你可以不看嗎?",
    "publishedAt": "2026-09-28T11:06:41Z",
-   "views": 109725,
+   "views": 110061,
    "embeddable": true,
    "playlists": []
   },
@@ -315,7 +297,7 @@
    "channelId": "UCRMJiV43bd2w-g9olgC7zhA",
    "title": "09/28 寵愛天使最後一天 今天所有的 FUBON ANGELS 一起開球啦💓",
    "publishedAt": "2026-09-28T09:22:33Z",
-   "views": 39863,
+   "views": 39898,
    "embeddable": true,
    "playlists": []
   },
@@ -324,7 +306,7 @@
    "channelId": "UCRMJiV43bd2w-g9olgC7zhA",
    "title": "09/28 #FUBONANGELS 最後一天的寵愛天使開場舞 ! 一定要看",
    "publishedAt": "2026-09-28T09:00:20Z",
-   "views": 34384,
+   "views": 34402,
    "embeddable": true,
    "playlists": []
   },
@@ -333,7 +315,7 @@
    "channelId": "UCRMJiV43bd2w-g9olgC7zhA",
    "title": "09/27 #李雅英 化身漂亮小惡魔× #李珠珢 甜美小天使 同台甜炸新莊城堡！",
    "publishedAt": "2026-09-27T11:12:13Z",
-   "views": 98888,
+   "views": 99126,
    "embeddable": true,
    "playlists": []
   },
@@ -351,7 +333,7 @@
    "channelId": "UCRMJiV43bd2w-g9olgC7zhA",
    "title": "09/27 全糖甜度暴擊你的心！#FubonAngels 寵愛天使主題日唯美登場！",
    "publishedAt": "2026-09-27T09:06:42Z",
-   "views": 63807,
+   "views": 63905,
    "embeddable": true,
    "playlists": []
   },
@@ -360,7 +342,7 @@
    "channelId": "UCRMJiV43bd2w-g9olgC7zhA",
    "title": "09/26 寵愛天使DAY1 一起欣賞全員到齊的開場舞吧 !",
    "publishedAt": "2026-09-26T09:15:46Z",
-   "views": 72000,
+   "views": 72103,
    "embeddable": true,
    "playlists": []
   },
@@ -369,7 +351,7 @@
    "channelId": "UCRMJiV43bd2w-g9olgC7zhA",
    "title": "09/22 #維心 #大頭 #貝兒 #小芊 一起帶來的中場舞表演 !",
    "publishedAt": "2026-09-22T13:07:15Z",
-   "views": 33522,
+   "views": 33549,
    "embeddable": true,
    "playlists": []
   },
@@ -378,7 +360,7 @@
    "channelId": "UCRMJiV43bd2w-g9olgC7zhA",
    "title": "09/22 平日的晚上一樣要由最漂亮的 FUBON ANGELS 帶來精彩開場舞 !",
    "publishedAt": "2026-09-22T10:50:31Z",
-   "views": 29434,
+   "views": 29444,
    "embeddable": true,
    "playlists": []
   },
@@ -387,7 +369,7 @@
    "channelId": "UCRMJiV43bd2w-g9olgC7zhA",
    "title": "09/18 今天的中場舞由大哥 #李晧禎 帶來精彩的solo表演！",
    "publishedAt": "2026-09-18T12:08:41Z",
-   "views": 64224,
+   "views": 64259,
    "embeddable": true,
    "playlists": []
   },
@@ -396,7 +378,7 @@
    "channelId": "UCRMJiV43bd2w-g9olgC7zhA",
    "title": "09/18 Fubon Angels mini 徵選公告 恭喜六位女孩正式成為mini #嘉盈 #Daisy #珍妮佛 #芋妮 #彤玥 #十一",
    "publishedAt": "2026-09-18T11:08:18Z",
-   "views": 33208,
+   "views": 33216,
    "embeddable": true,
    "playlists": []
   },
@@ -405,7 +387,7 @@
    "channelId": "UCRMJiV43bd2w-g9olgC7zhA",
    "title": "09/18 榮譽小悍將 Rose、芃芃 擔任今晚的開球嘉賓為悍將投出好球",
    "publishedAt": "2026-09-18T11:04:00Z",
-   "views": 6877,
+   "views": 6879,
    "embeddable": true,
    "playlists": []
   },
@@ -414,7 +396,7 @@
    "channelId": "UCRMJiV43bd2w-g9olgC7zhA",
    "title": "09/18 快一起來看最甜美的 #FubonAngels 穿上十週年球衣帶來精彩的開場演出",
    "publishedAt": "2026-09-18T10:40:01Z",
-   "views": 45140,
+   "views": 45149,
    "embeddable": true,
    "playlists": []
   },
@@ -423,7 +405,7 @@
    "channelId": "UCRMJiV43bd2w-g9olgC7zhA",
    "title": "09/17 戰鬥到最後一刻！#FubonAngels 進擊巨人主題日最後一天開場齊舞，帶領悍將強攻出擊！",
    "publishedAt": "2026-09-17T10:39:32Z",
-   "views": 16702,
+   "views": 16718,
    "embeddable": true,
    "playlists": []
   },
@@ -432,25 +414,7 @@
    "channelId": "UCRMJiV43bd2w-g9olgC7zhA",
    "title": "09/15 開場就由 #FUBONANGELS 用開場舞來帶你重溫進擊的巨人的熱血吧 !",
    "publishedAt": "2026-09-15T10:34:43Z",
-   "views": 37700,
-   "embeddable": true,
-   "playlists": []
-  },
-  {
-   "id": "4ihZWWNuNas",
-   "channelId": "UCRMJiV43bd2w-g9olgC7zhA",
-   "title": "09/06 悍將中學最後一天 #李雅英 #李珠珢 #維心 #潔潔 帶來青春活力的中場表演",
-   "publishedAt": "2026-09-06T09:50:07Z",
-   "views": 63906,
-   "embeddable": true,
-   "playlists": []
-  },
-  {
-   "id": "C2XbnjZcZ6g",
-   "channelId": "UCRMJiV43bd2w-g9olgC7zhA",
-   "title": "09/06 心動爆擊！#FubonAngels 滿滿初戀感！這開場舞太好看！",
-   "publishedAt": "2026-09-06T08:13:22Z",
-   "views": 84182,
+   "views": 37720,
    "embeddable": true,
    "playlists": []
   },
@@ -459,7 +423,7 @@
    "channelId": "UCz7KmzFeewFNZDVoRdM5I_Q",
    "title": "【2026頒獎典禮】Dragon Beauties小龍女精彩舞蹈表演",
    "publishedAt": "2026-11-02T12:55:50Z",
-   "views": 12018,
+   "views": 12033,
    "embeddable": true,
    "playlists": []
   },
@@ -468,7 +432,7 @@
    "channelId": "UCz7KmzFeewFNZDVoRdM5I_Q",
    "title": "【2026台灣大賽嗨賴】10/26 G6 Dragon Beauties小龍女 帶來精彩的開場舞蹈✨",
    "publishedAt": "2026-10-26T06:57:03Z",
-   "views": 17472,
+   "views": 17480,
    "embeddable": true,
    "playlists": []
   },
@@ -477,7 +441,7 @@
    "channelId": "UCz7KmzFeewFNZDVoRdM5I_Q",
    "title": "【2026台灣大賽嗨賴】10/25 G5 李多慧、Rona精彩中場表演",
    "publishedAt": "2026-10-25T11:03:27Z",
-   "views": 20544,
+   "views": 20560,
    "embeddable": true,
    "playlists": []
   },
@@ -486,7 +450,7 @@
    "channelId": "UCz7KmzFeewFNZDVoRdM5I_Q",
    "title": "【2026台灣大賽嗨賴】10/25 G5 Dragon Beauties小龍女帶來精彩的開場舞蹈✨",
    "publishedAt": "2026-10-25T08:58:02Z",
-   "views": 21072,
+   "views": 21080,
    "embeddable": true,
    "playlists": []
   },
@@ -495,7 +459,7 @@
    "channelId": "UCz7KmzFeewFNZDVoRdM5I_Q",
    "title": "【2026台灣大賽嗨賴】10/18 G2 小龍女 李多慧／金娜妍 帶來精彩的中場舞蹈！",
    "publishedAt": "2026-10-18T11:31:09Z",
-   "views": 35919,
+   "views": 35986,
    "embeddable": true,
    "playlists": []
   },
@@ -504,7 +468,7 @@
    "channelId": "UCz7KmzFeewFNZDVoRdM5I_Q",
    "title": "【2026台灣大賽嗨賴】10/18 G2 小龍女全新單曲首發！帶來精彩的開場舞蹈✨",
    "publishedAt": "2026-10-18T09:09:18Z",
-   "views": 87891,
+   "views": 87938,
    "embeddable": true,
    "playlists": []
   },
@@ -513,7 +477,7 @@
    "channelId": "UCz7KmzFeewFNZDVoRdM5I_Q",
    "title": "【2026台灣大賽嗨賴】10/17 G1 小龍女 李多慧／權喜原 帶來精彩的中場舞蹈！",
    "publishedAt": "2026-10-17T11:01:17Z",
-   "views": 74593,
+   "views": 74609,
    "embeddable": true,
    "playlists": []
   },
@@ -522,7 +486,7 @@
    "channelId": "UCz7KmzFeewFNZDVoRdM5I_Q",
    "title": "【2026台灣大賽嗨賴】10/17 G1 Dragon Beauties 小龍女帶來精彩的開場舞蹈 !",
    "publishedAt": "2026-10-17T08:49:59Z",
-   "views": 29017,
+   "views": 29047,
    "embeddable": true,
    "playlists": []
   },
@@ -531,7 +495,7 @@
    "channelId": "UCz7KmzFeewFNZDVoRdM5I_Q",
    "title": "【小龍女挑戰日記直播精華—一日雪花冰店員🍧】芮妮削芒果驚魂記😬 遊戲王口水跌落神壇！",
    "publishedAt": "2026-10-14T10:00:38Z",
-   "views": 8268,
+   "views": 8274,
    "embeddable": true,
    "playlists": []
   },
@@ -549,7 +513,7 @@
    "channelId": "UCz7KmzFeewFNZDVoRdM5I_Q",
    "title": "【2026比賽嗨賴】09/26  Dragon Beauties 小龍女帶來精彩的開場舞蹈！",
    "publishedAt": "2026-09-26T09:15:15Z",
-   "views": 10942,
+   "views": 10957,
    "embeddable": true,
    "playlists": []
   },
@@ -558,7 +522,7 @@
    "channelId": "UCz7KmzFeewFNZDVoRdM5I_Q",
    "title": "【小龍女前進LG TWINS交流Vlog💦】（下集）大水降臨！涼水季Day2來啦🔫韓國交流行留下滿滿的回憶🇰🇷",
    "publishedAt": "2026-09-23T10:30:13Z",
-   "views": 14645,
+   "views": 14650,
    "embeddable": true,
    "playlists": []
   },
@@ -567,7 +531,7 @@
    "channelId": "UCz7KmzFeewFNZDVoRdM5I_Q",
    "title": "【2026比賽嗨賴】09/18 新光人壽小龍女 寧寧／瑄瑄 帶來精彩的中場舞蹈！",
    "publishedAt": "2026-09-18T12:32:09Z",
-   "views": 5509,
+   "views": 5518,
    "embeddable": true,
    "playlists": []
   },
@@ -585,7 +549,7 @@
    "channelId": "UCz7KmzFeewFNZDVoRdM5I_Q",
    "title": "【2026比賽嗨賴】09/17 車榮玹／高藝池，帶來精彩的中場舞蹈！",
    "publishedAt": "2026-09-17T12:31:17Z",
-   "views": 36485,
+   "views": 36531,
    "embeddable": true,
    "playlists": []
   },
@@ -594,7 +558,7 @@
    "channelId": "UCz7KmzFeewFNZDVoRdM5I_Q",
    "title": "【2026比賽嗨賴】09/17  Dragon Beauties 小龍女帶來精彩的開場舞蹈！",
    "publishedAt": "2026-09-17T10:46:03Z",
-   "views": 7103,
+   "views": 7104,
    "embeddable": true,
    "playlists": []
   },
@@ -612,7 +576,7 @@
    "channelId": "UCz7KmzFeewFNZDVoRdM5I_Q",
    "title": "【2026比賽嗨賴】09/16  Dragon Beauties 小龍女帶來精彩的開場舞蹈！",
    "publishedAt": "2026-09-16T10:37:34Z",
-   "views": 10356,
+   "views": 10359,
    "embeddable": true,
    "playlists": []
   },
@@ -621,7 +585,7 @@
    "channelId": "UCz7KmzFeewFNZDVoRdM5I_Q",
    "title": "【2026比賽嗨賴】09/13「小滴」來了！林襄帶來精彩中場舞表演✨",
    "publishedAt": "2026-09-13T09:41:48Z",
-   "views": 14619,
+   "views": 14635,
    "embeddable": true,
    "playlists": []
   },
@@ -630,7 +594,7 @@
    "channelId": "UCz7KmzFeewFNZDVoRdM5I_Q",
    "title": "【2026比賽嗨賴】09/12  Dragon Beauties 小龍女帶來精彩的開場舞蹈！",
    "publishedAt": "2026-09-12T09:09:09Z",
-   "views": 7631,
+   "views": 7632,
    "embeddable": true,
    "playlists": []
   },
@@ -648,7 +612,7 @@
    "channelId": "UCz7KmzFeewFNZDVoRdM5I_Q",
    "title": "【小龍女前進LG TWINS交流Vlog💦】（上集）小龍女第一次出發韓國交流就遇上涼水季！玩起水來誰還是閨女🔫",
    "publishedAt": "2026-09-10T11:00:37Z",
-   "views": 25793,
+   "views": 25812,
    "embeddable": true,
    "playlists": []
   },
@@ -657,7 +621,7 @@
    "channelId": "UCz7KmzFeewFNZDVoRdM5I_Q",
    "title": "【2026比賽嗨賴】09/09   Dragon Beauties 小龍女帶來精彩的中場舞蹈！",
    "publishedAt": "2026-09-09T13:07:45Z",
-   "views": 7051,
+   "views": 7054,
    "embeddable": true,
    "playlists": []
   },
@@ -666,7 +630,7 @@
    "channelId": "UCz7KmzFeewFNZDVoRdM5I_Q",
    "title": "【2026比賽嗨賴】09/09  Dragon Beauties 小龍女  帶來精彩的開場舞蹈🌟🌟",
    "publishedAt": "2026-09-09T10:36:03Z",
-   "views": 11395,
+   "views": 11398,
    "embeddable": true,
    "playlists": []
   },
@@ -675,7 +639,7 @@
    "channelId": "UCz7KmzFeewFNZDVoRdM5I_Q",
    "title": "【2026比賽嗨賴】09/08   Dragon Beauties 小龍女帶來精彩的中場舞蹈！",
    "publishedAt": "2026-09-08T11:59:42Z",
-   "views": 9932,
+   "views": 9936,
    "embeddable": true,
    "playlists": []
   },
@@ -684,7 +648,7 @@
    "channelId": "UCz7KmzFeewFNZDVoRdM5I_Q",
    "title": "【2026比賽嗨賴】09/08  Dragon Beauties 小龍女  帶來精彩的開場舞蹈🌟🌟",
    "publishedAt": "2026-09-08T10:32:56Z",
-   "views": 8008,
+   "views": 8010,
    "embeddable": true,
    "playlists": []
   },
@@ -693,7 +657,7 @@
    "channelId": "UCVBlrH9PZRWtgrfcrjmXZMA",
    "title": "【10/2賽前】Wing Stars 開場表演〈鷹雄做伙拚〉",
    "publishedAt": "2026-10-02T10:54:28Z",
-   "views": 10134,
+   "views": 10175,
    "embeddable": true,
    "playlists": []
   },
@@ -702,7 +666,7 @@
    "channelId": "UCVBlrH9PZRWtgrfcrjmXZMA",
    "title": "【9/27賽前】Wing Stars 開場表演〈NOBODY〉",
    "publishedAt": "2026-09-27T07:41:19Z",
-   "views": 927416,
+   "views": 929689,
    "embeddable": true,
    "playlists": []
   },
@@ -720,7 +684,7 @@
    "channelId": "UCVBlrH9PZRWtgrfcrjmXZMA",
    "title": "【9/26賽前】Wing Stars 開場表演〈Hot Issue〉",
    "publishedAt": "2026-09-26T08:16:23Z",
-   "views": 42180,
+   "views": 42323,
    "embeddable": true,
    "playlists": []
   },
@@ -729,7 +693,7 @@
    "channelId": "UCVBlrH9PZRWtgrfcrjmXZMA",
    "title": "【9/25中場表演】Wing Stars、JOYFUL 〈靚仔〉",
    "publishedAt": "2026-09-25T10:28:47Z",
-   "views": 5344,
+   "views": 5348,
    "embeddable": true,
    "playlists": []
   },
@@ -738,7 +702,7 @@
    "channelId": "UCVBlrH9PZRWtgrfcrjmXZMA",
    "title": "【9/25賽前】Wing Stars 開場表演〈LEMONADE〉",
    "publishedAt": "2026-09-25T08:29:32Z",
-   "views": 11488,
+   "views": 11503,
    "embeddable": true,
    "playlists": []
   },
@@ -747,7 +711,7 @@
    "channelId": "UCVBlrH9PZRWtgrfcrjmXZMA",
    "title": "【9/13賽前】開場表演、開球儀式：#孫協志 〈無所謂〉〈煎熬（ feat. Wing Stars 林浠）〉〈我難過〉",
    "publishedAt": "2026-09-13T09:22:02Z",
-   "views": 50050,
+   "views": 50055,
    "embeddable": true,
    "playlists": []
   },
@@ -756,7 +720,7 @@
    "channelId": "UCVBlrH9PZRWtgrfcrjmXZMA",
    "title": "【9/13賽前】Wing Stars 開場表演〈Bar Bar Bar〉",
    "publishedAt": "2026-09-13T08:59:00Z",
-   "views": 12938,
+   "views": 12963,
    "embeddable": true,
    "playlists": []
   },
@@ -765,7 +729,7 @@
    "channelId": "UCVBlrH9PZRWtgrfcrjmXZMA",
    "title": "【9/12賽前】Wing Stars 開場表演〈Heart Shaker〉",
    "publishedAt": "2026-09-12T08:39:11Z",
-   "views": 12461,
+   "views": 12473,
    "embeddable": true,
    "playlists": []
   },
@@ -774,7 +738,7 @@
    "channelId": "UCVBlrH9PZRWtgrfcrjmXZMA",
    "title": "【9/12賽前】開場表演：雄女熱舞Korax 嘻哈組舞",
    "publishedAt": "2026-09-12T08:34:06Z",
-   "views": 2261,
+   "views": 2268,
    "embeddable": true,
    "playlists": []
   },
@@ -783,7 +747,7 @@
    "channelId": "UCVBlrH9PZRWtgrfcrjmXZMA",
    "title": "【9/11中場表演】Wing Stars Mingo",
    "publishedAt": "2026-09-11T12:17:29Z",
-   "views": 11677,
+   "views": 11686,
    "embeddable": true,
    "playlists": []
   },
@@ -792,7 +756,7 @@
    "channelId": "UCVBlrH9PZRWtgrfcrjmXZMA",
    "title": "【#皇鷹學院】主視覺拍攝花絮 #陳文杰 #黃劼希 #高聖恩 #李欣穎 #王博玄 #顏郁軒╱Wing Stars #NINA #米亞",
    "publishedAt": "2026-09-08T07:07:34Z",
-   "views": 9228,
+   "views": 9229,
    "embeddable": true,
    "playlists": []
   },
@@ -810,7 +774,7 @@
    "channelId": "UCDt9GAqyRzc2e5BNxPrwZrw",
    "title": "09/28 味全 VS 富邦 賽前，寵愛天使主題日Fubon Angels全體擔任開球嘉賓，為球賽開出好球！",
    "publishedAt": "2026-09-28T09:55:28Z",
-   "views": 13059,
+   "views": 13060,
    "embeddable": true,
    "playlists": []
   },
@@ -828,7 +792,7 @@
    "channelId": "UCDt9GAqyRzc2e5BNxPrwZrw",
    "title": "09/18 樂天 VS 富邦 賽前，2026年度榮譽小悍將集章活動表揚及賽前開球儀式，恭喜Rose、芃芃獲得榮譽小悍將前兩名",
    "publishedAt": "2026-09-18T11:08:55Z",
-   "views": 1139,
+   "views": 1140,
    "embeddable": true,
    "playlists": []
   }
@@ -841,8 +805,8 @@
    "team": "台鋼雄鷹",
    "title": "【9/27賽前】Wing Stars 開場表演〈NOBODY〉",
    "publishedAt": "2026-09-27T07:41:19Z",
-   "views": 927416,
-   "dailyViews": 13476.113495976453,
+   "views": 929689,
+   "dailyViews": 13318.606130742935,
    "embeddable": true
   },
   {
@@ -852,8 +816,8 @@
    "team": "味全龍",
    "title": "【2026台灣大賽嗨賴】10/18 G2 小龍女全新單曲首發！帶來精彩的開場舞蹈✨",
    "publishedAt": "2026-10-18T09:09:18Z",
-   "views": 87891,
-   "dailyViews": 1840.3351550598095,
+   "views": 87938,
+   "dailyViews": 1804.127435000502,
    "embeddable": true
   },
   {
@@ -863,8 +827,8 @@
    "team": "富邦悍將",
    "title": "09/28 富邦五公主 #南珉貞 #李雅英 #李珠珢 #李晧禎 #朴星垠 合體中場舞 你可以不看嗎?",
    "publishedAt": "2026-09-28T11:06:41Z",
-   "views": 109725,
-   "dailyViews": 1621.3129398836445,
+   "views": 110061,
+   "dailyViews": 1602.958637197069,
    "embeddable": true
   },
   {
@@ -874,8 +838,8 @@
    "team": "味全龍",
    "title": "【2026台灣大賽嗨賴】10/17 G1 小龍女 李多慧／權喜原 帶來精彩的中場舞蹈！",
    "publishedAt": "2026-10-17T11:01:17Z",
-   "views": 74593,
-   "dailyViews": 1532.3010249559975,
+   "views": 74609,
+   "dailyViews": 1502.2477539126382,
    "embeddable": true
   },
   {
@@ -885,8 +849,8 @@
    "team": "富邦悍將",
    "title": "09/27 #李雅英 化身漂亮小惡魔× #李珠珢 甜美小天使 同台甜炸新莊城堡！",
    "publishedAt": "2026-09-27T11:12:13Z",
-   "views": 98888,
-   "dailyViews": 1439.988096207133,
+   "views": 99126,
+   "dailyViews": 1423.0522106183496,
    "embeddable": true
   },
   {
@@ -896,8 +860,8 @@
    "team": "富邦悍將",
    "title": "10/02 大哥 #李皓禎 珠珠寶貝 #李珠珢 的合作舞台 ! 還加碼閃身步 !",
    "publishedAt": "2026-10-02T12:01:12Z",
-   "views": 81864,
-   "dailyViews": 1286.3855670939115,
+   "views": 81935,
+   "dailyViews": 1267.88632038718,
    "embeddable": true
   },
   {
@@ -907,8 +871,8 @@
    "team": "中信兄弟",
    "title": "【易遊網爪嗨賴】09/19 甜度破表！邊荷律、Saya 帶來超精彩中場舞！CTBC Brothers 中信兄弟",
    "publishedAt": "2026-09-19T10:37:36Z",
-   "views": 84922,
-   "dailyViews": 1107.2426437987037,
+   "views": 84949,
+   "dailyViews": 1093.5571052937878,
    "embeddable": true
   },
   {
@@ -918,8 +882,8 @@
    "team": "中信兄弟",
    "title": "【易遊網爪嗨賴】09/18 汶汶驚喜回歸！不哭不哭眼淚是珍珠！PS女孩中場舞由短今、怡琪帶來精彩的表演，同時也迎來神秘嘉賓-汶汶驚喜獻花！CTBC Brothers 中信兄弟",
    "publishedAt": "2026-09-18T12:40:55Z",
-   "views": 82684,
-   "dailyViews": 1065.3618007829318,
+   "views": 82700,
+   "dailyViews": 1052.2201393659689,
    "embeddable": true
   },
   {
@@ -929,8 +893,8 @@
    "team": "富邦悍將",
    "title": "09/26 寵愛天使DAY1 一起欣賞全員到齊的開場舞吧 !",
    "publishedAt": "2026-09-26T09:15:46Z",
-   "views": 72000,
-   "dailyViews": 1032.2039317024746,
+   "views": 72103,
+   "dailyViews": 1019.2938818826151,
    "embeddable": true
   },
   {
@@ -940,8 +904,8 @@
    "team": "中信兄弟",
    "title": "【易遊網爪嗨賴】09/17 Passion Sisters全新單曲《Never Stop》，精彩賽前演出@PASSIONSISTERS 。CTBC Brothers 中信兄弟",
    "publishedAt": "2026-09-17T10:48:36Z",
-   "views": 81042,
-   "dailyViews": 1029.9000360602968,
+   "views": 81156,
+   "dailyViews": 1018.6044008910018,
    "embeddable": true
   },
   {
@@ -951,19 +915,8 @@
    "team": "中信兄弟",
    "title": "【易遊網爪嗨賴】09/17 火熱出擊！SSG Landers 啦啦隊 Ｘ Passion Sisters 合作舞台❤️❤️❤️CTBC Brothers 中信兄弟",
    "publishedAt": "2026-09-17T10:06:52Z",
-   "views": 77225,
-   "dailyViews": 981.03142112266,
-   "embeddable": true
-  },
-  {
-   "id": "C2XbnjZcZ6g",
-   "channelId": "UCRMJiV43bd2w-g9olgC7zhA",
-   "channelName": "Fubon Guardians 富邦悍將",
-   "team": "富邦悍將",
-   "title": "09/06 心動爆擊！#FubonAngels 滿滿初戀感！這開場舞太好看！",
-   "publishedAt": "2026-09-06T08:13:22Z",
-   "views": 84182,
-   "dailyViews": 937.4701622488783,
+   "views": 77282,
+   "dailyViews": 969.6283852743868,
    "embeddable": true
   },
   {
@@ -973,8 +926,8 @@
    "team": "富邦悍將",
    "title": "09/27 全糖甜度暴擊你的心！#FubonAngels 寵愛天使主題日唯美登場！",
    "publishedAt": "2026-09-27T09:06:42Z",
-   "views": 63807,
-   "dailyViews": 927.9674584921311,
+   "views": 63905,
+   "dailyViews": 916.2732029902936,
    "embeddable": true
   },
   {
@@ -984,8 +937,8 @@
    "team": "富邦悍將",
    "title": "09/18 今天的中場舞由大哥 #李晧禎 帶來精彩的solo表演！",
    "publishedAt": "2026-09-18T12:08:41Z",
-   "views": 64224,
-   "dailyViews": 827.2709119915922,
+   "views": 64259,
+   "dailyViews": 817.3562588381225,
    "embeddable": true
   },
   {
@@ -995,8 +948,8 @@
    "team": "味全龍",
    "title": "【2026台灣大賽嗨賴】10/18 G2 小龍女 李多慧／金娜妍 帶來精彩的中場舞蹈！",
    "publishedAt": "2026-10-18T11:31:09Z",
-   "views": 35919,
-   "dailyViews": 753.6565251882469,
+   "views": 35986,
+   "dailyViews": 739.7803333817708,
    "embeddable": true
   },
   {
@@ -1006,19 +959,8 @@
    "team": "中信兄弟",
    "title": "【易遊網爪嗨賴】10/21 Passion Sisters開場舞蹈表演，帶來新單曲《Never Stop》。CTBC Brothers 中信兄弟",
    "publishedAt": "2026-10-21T10:38:34Z",
-   "views": 33339,
-   "dailyViews": 745.9030377426632,
-   "embeddable": true
-  },
-  {
-   "id": "4ihZWWNuNas",
-   "channelId": "UCRMJiV43bd2w-g9olgC7zhA",
-   "channelName": "Fubon Guardians 富邦悍將",
-   "team": "富邦悍將",
-   "title": "09/06 悍將中學最後一天 #李雅英 #李珠珢 #維心 #潔潔 帶來青春活力的中場表演",
-   "publishedAt": "2026-09-06T09:50:07Z",
-   "views": 63906,
-   "dailyViews": 712.204833803925,
+   "views": 33374,
+   "dailyViews": 730.5932346798243,
    "embeddable": true
   },
   {
@@ -1028,19 +970,8 @@
    "team": "富邦悍將",
    "title": "09/30 一起全家旅行趣 ! FUBON ANGELS 先帶你來新莊城堡開心玩 !",
    "publishedAt": "2026-09-30T10:33:59Z",
-   "views": 43069,
-   "dailyViews": 655.5469119432692,
-   "embeddable": true
-  },
-  {
-   "id": "DZ7F8_YHzfY",
-   "channelId": "UCVBlrH9PZRWtgrfcrjmXZMA",
-   "channelName": "台鋼雄鷹 TSG HAWKS",
-   "team": "台鋼雄鷹",
-   "title": "【9/13賽前】開場表演、開球儀式：#孫協志 〈無所謂〉〈煎熬（ feat. Wing Stars 林浠）〉〈我難過〉",
-   "publishedAt": "2026-09-13T09:22:02Z",
-   "views": 50050,
-   "dailyViews": 604.8389086525472,
+   "views": 43116,
+   "dailyViews": 646.573164703861,
    "embeddable": true
   },
   {
@@ -1050,8 +981,19 @@
    "team": "台鋼雄鷹",
    "title": "【9/26賽前】Wing Stars 開場表演〈Hot Issue〉",
    "publishedAt": "2026-09-26T08:16:23Z",
-   "views": 42180,
-   "dailyViews": 604.3421823420733,
+   "views": 42323,
+   "dailyViews": 597.9562629068113,
+   "embeddable": true
+  },
+  {
+   "id": "DZ7F8_YHzfY",
+   "channelId": "UCVBlrH9PZRWtgrfcrjmXZMA",
+   "channelName": "台鋼雄鷹 TSG HAWKS",
+   "team": "台鋼雄鷹",
+   "title": "【9/13賽前】開場表演、開球儀式：#孫協志 〈無所謂〉〈煎熬（ feat. Wing Stars 林浠）〉〈我難過〉",
+   "publishedAt": "2026-09-13T09:22:02Z",
+   "views": 50055,
+   "dailyViews": 597.7870311280219,
    "embeddable": true
   },
   {
@@ -1061,8 +1003,8 @@
    "team": "味全龍",
    "title": "【2026台灣大賽嗨賴】10/17 G1 Dragon Beauties 小龍女帶來精彩的開場舞蹈 !",
    "publishedAt": "2026-10-17T08:49:59Z",
-   "views": 29017,
-   "dailyViews": 594.9573518270639,
+   "views": 29047,
+   "dailyViews": 583.7878233544101,
    "embeddable": true
   },
   {
@@ -1072,8 +1014,8 @@
    "team": "富邦悍將",
    "title": "09/28 寵愛天使最後一天 今天所有的 FUBON ANGELS 一起開球啦💓",
    "publishedAt": "2026-09-28T09:22:33Z",
-   "views": 39863,
-   "dailyViews": 588.3929061622936,
+   "views": 39898,
+   "dailyViews": 580.4740690421975,
    "embeddable": true
   },
   {
@@ -1083,8 +1025,8 @@
    "team": "富邦悍將",
    "title": "09/18 快一起來看最甜美的 #FubonAngels 穿上十週年球衣帶來精彩的開場演出",
    "publishedAt": "2026-09-18T10:40:01Z",
-   "views": 45140,
-   "dailyViews": 580.9886383931598,
+   "views": 45149,
+   "dailyViews": 573.8330488573039,
    "embeddable": true
   },
   {
@@ -1094,8 +1036,8 @@
    "team": "中信兄弟",
    "title": "【2026】恭喜珮含圓夢成功！！！親手遞球給霞柱🥰CTBC Brothers 中信兄弟",
    "publishedAt": "2026-09-20T01:00:31Z",
-   "views": 43781,
-   "dailyViews": 575.3270878573609,
+   "views": 43794,
+   "dailyViews": 568.1473993818382,
    "embeddable": true
   },
   {
@@ -1105,8 +1047,8 @@
    "team": "中信兄弟",
    "title": "【易遊網爪嗨賴】09/17 SSG Landers 啦啦隊性感熱舞，帶動氣氛火熱全場。CTBC Brothers 中信兄弟",
    "publishedAt": "2026-09-17T12:39:32Z",
-   "views": 45062,
-   "dailyViews": 573.2192554111438,
+   "views": 45132,
+   "dailyViews": 567.0085653971685,
    "embeddable": true
   },
   {
@@ -1116,8 +1058,8 @@
    "team": "中信兄弟",
    "title": "【易遊網爪嗨賴】10/20 在台灣大賽G3賽前，由@PASSIONSISTERS 的開場舞來揭開序幕。CTBC Brothers 中信兄弟",
    "publishedAt": "2026-10-20T10:23:09Z",
-   "views": 25604,
-   "dailyViews": 560.1784451975019,
+   "views": 25644,
+   "dailyViews": 549.2232936734177,
    "embeddable": true
   },
   {
@@ -1127,8 +1069,8 @@
    "team": "統一7-ELEVEn獅",
    "title": "2026季後賽統一獅主題曲｜ 威震八方｜ UniGirls應援版",
    "publishedAt": "2026-10-08T10:30:05Z",
-   "views": 29855,
-   "dailyViews": 517.3993026446389,
+   "views": 29879,
+   "dailyViews": 509.12834801766445,
    "embeddable": true
   },
   {
@@ -1138,8 +1080,8 @@
    "team": "味全龍",
    "title": "【2026台灣大賽嗨賴】10/25 G5 Dragon Beauties小龍女帶來精彩的開場舞蹈✨",
    "publishedAt": "2026-10-25T08:58:02Z",
-   "views": 21072,
-   "dailyViews": 516.9016845217221,
+   "views": 21080,
+   "dailyViews": 504.9041254662512,
    "embeddable": true
   },
   {
@@ -1149,8 +1091,8 @@
    "team": "富邦悍將",
    "title": "09/28 #FUBONANGELS 最後一天的寵愛天使開場舞 ! 一定要看",
    "publishedAt": "2026-09-28T09:00:20Z",
-   "views": 34384,
-   "dailyViews": 507.40525118261905,
+   "views": 34402,
+   "dailyViews": 500.4007090010061,
    "embeddable": true
   },
   {
@@ -1160,8 +1102,8 @@
    "team": "味全龍",
    "title": "【2026台灣大賽嗨賴】10/25 G5 李多慧、Rona精彩中場表演",
    "publishedAt": "2026-10-25T11:03:27Z",
-   "views": 20544,
-   "dailyViews": 505.02868012895243,
+   "views": 20560,
+   "dailyViews": 493.4786211447422,
    "embeddable": true
   },
   {
@@ -1171,8 +1113,8 @@
    "team": "富邦悍將",
    "title": "10/2 穿上十週年球衣帥氣登場！週五一樣有 FUBON ANGELS 開場表演 !",
    "publishedAt": "2026-10-02T10:36:02Z",
-   "views": 31044,
-   "dailyViews": 487.3628739177945,
+   "views": 31075,
+   "dailyViews": 480.42401570005103,
    "embeddable": true
   },
   {
@@ -1182,8 +1124,8 @@
    "team": "富邦悍將",
    "title": "09/15 開場就由 #FUBONANGELS 用開場舞來帶你重溫進擊的巨人的熱血吧 !",
    "publishedAt": "2026-09-15T10:34:43Z",
-   "views": 37700,
-   "dailyViews": 467.1690935871219,
+   "views": 37720,
+   "dailyViews": 461.78316211013276,
    "embeddable": true
   },
   {
@@ -1193,8 +1135,8 @@
    "team": "味全龍",
    "title": "【2026比賽嗨賴】09/17 車榮玹／高藝池，帶來精彩的中場舞蹈！",
    "publishedAt": "2026-09-17T12:31:17Z",
-   "views": 36485,
-   "dailyViews": 464.08016649392715,
+   "views": 36531,
+   "dailyViews": 458.9182644842654,
    "embeddable": true
   },
   {
@@ -1204,8 +1146,8 @@
    "team": "富邦悍將",
    "title": "09/22 #維心 #大頭 #貝兒 #小芊 一起帶來的中場舞表演 !",
    "publishedAt": "2026-09-22T13:07:15Z",
-   "views": 33522,
-   "dailyViews": 455.50586302802856,
+   "views": 33549,
+   "dailyViews": 449.85457976760904,
    "embeddable": true
   },
   {
@@ -1215,8 +1157,8 @@
    "team": "味全龍",
    "title": "【2026台灣大賽嗨賴】10/26 G6 Dragon Beauties小龍女 帶來精彩的開場舞蹈✨",
    "publishedAt": "2026-10-26T06:57:03Z",
-   "views": 17472,
-   "dailyViews": 438.4442868508531,
+   "views": 17480,
+   "dailyViews": 428.0692258042669,
    "embeddable": true
   },
   {
@@ -1226,8 +1168,8 @@
    "team": "富邦悍將",
    "title": "09/18 Fubon Angels mini 徵選公告 恭喜六位女孩正式成為mini #嘉盈 #Daisy #珍妮佛 #芋妮 #彤玥 #十一",
    "publishedAt": "2026-09-18T11:08:18Z",
-   "views": 33208,
-   "dailyViews": 427.52213766180313,
+   "views": 33216,
+   "dailyViews": 422.27287186919494,
    "embeddable": true
   },
   {
@@ -1237,8 +1179,8 @@
    "team": "樂天桃猿",
    "title": "0928｜猿氣小子Ｘ廉世彬 默契十足雙人舞",
    "publishedAt": "2026-09-28T12:22:11Z",
-   "views": 27694,
-   "dailyViews": 409.5279382779489,
+   "views": 27745,
+   "dailyViews": 404.39460239140664,
    "embeddable": true
   },
   {
@@ -1248,8 +1190,8 @@
    "team": "富邦悍將",
    "title": "09/22 平日的晚上一樣要由最漂亮的 FUBON ANGELS 帶來精彩開場舞 !",
    "publishedAt": "2026-09-22T10:50:31Z",
-   "views": 29434,
-   "dailyViews": 399.4416483108257,
+   "views": 29444,
+   "dailyViews": 394.30907607208337,
    "embeddable": true
   },
   {
@@ -1259,8 +1201,8 @@
    "team": "中信兄弟",
    "title": "【易遊網爪嗨賴】09/20 中場表演 JJUBI帶來火辣舞蹈，金渡兒特別帶來與中秋節息息相關的「滿月」！CTBC Brothers 中信兄弟",
    "publishedAt": "2026-09-20T08:57:47Z",
-   "views": 30142,
-   "dailyViews": 397.8293926325429,
+   "views": 30156,
+   "dailyViews": 392.90860053916225,
    "embeddable": true
   },
   {
@@ -1270,8 +1212,8 @@
    "team": "富邦悍將",
    "title": "10/3 新莊城堡最美風景！#FubonAngels 和#Bonnie 帶來活力滿滿的開場舞表演！",
    "publishedAt": "2026-10-03T09:13:25Z",
-   "views": 24858,
-   "dailyViews": 396.1100336987823,
+   "views": 24876,
+   "dailyViews": 390.2740999398329,
    "embeddable": true
   },
   {
@@ -1281,8 +1223,8 @@
    "team": "中信兄弟",
    "title": "【易遊網爪嗨賴】10/12 Passion Sisters帶來開場舞《Never Stop》，為今晚的關鍵戰役揭開序幕。CTBC Brothers 中信兄弟",
    "publishedAt": "2026-10-12T10:36:21Z",
-   "views": 20677,
-   "dailyViews": 385.06306664839724,
+   "views": 20700,
+   "dailyViews": 378.55079860122964,
    "embeddable": true
   },
   {
@@ -1292,8 +1234,8 @@
    "team": "中信兄弟",
    "title": "【易遊網爪嗨賴】09/28 Passion Sisters全新單曲《Never Stop》，在洲際棒球場首度發表，精彩的開場舞蹈表演。CTBC Brothers 中信兄弟",
    "publishedAt": "2026-09-28T09:10:42Z",
-   "views": 25810,
-   "dailyViews": 380.9190603899213,
+   "views": 25826,
+   "dailyViews": 375.6962422819136,
    "embeddable": true
   },
   {
@@ -1303,8 +1245,8 @@
    "team": "中信兄弟",
    "title": "【易遊網爪嗨賴】10/04 Passion Sisters為主場賽事帶來精彩的開場舞蹈表演。CTBC Brothers 中信兄弟",
    "publishedAt": "2026-10-04T09:02:26Z",
-   "views": 23297,
-   "dailyViews": 377.2004472550686,
+   "views": 23318,
+   "dailyViews": 371.6167244498067,
    "embeddable": true
   },
   {
@@ -1314,8 +1256,8 @@
    "team": "富邦悍將",
    "title": "10/04 整季有你們真好！主場最終戰 #FubonAngels 陪我們跳到最後一刻！",
    "publishedAt": "2026-10-04T09:13:11Z",
-   "views": 23029,
-   "dailyViews": 372.9063471305662,
+   "views": 23053,
+   "dailyViews": 367.4371601776436,
    "embeddable": true
   },
   {
@@ -1325,8 +1267,8 @@
    "team": "味全龍",
    "title": "【2026頒獎典禮】Dragon Beauties小龍女精彩舞蹈表演",
    "publishedAt": "2026-11-02T12:55:50Z",
-   "views": 12018,
-   "dailyViews": 368.6408771309378,
+   "views": 12033,
+   "dailyViews": 358.2810898001686,
    "embeddable": true
   },
   {
@@ -1336,8 +1278,8 @@
    "team": "中信兄弟",
    "title": "【易遊網爪嗨賴】10/09 Passion Sisters在季後挑戰賽G1賽前，帶來精彩的開場舞蹈。CTBC Brothers 中信兄弟",
    "publishedAt": "2026-10-09T09:10:45Z",
-   "views": 18453,
-   "dailyViews": 325.12208028850586,
+   "views": 18467,
+   "dailyViews": 319.82102577838725,
    "embeddable": true
   },
   {
@@ -1347,8 +1289,8 @@
    "team": "味全龍",
    "title": "【小龍女前進LG TWINS交流Vlog💦】（上集）小龍女第一次出發韓國交流就遇上涼水季！玩起水來誰還是閨女🔫",
    "publishedAt": "2026-09-10T11:00:37Z",
-   "views": 25793,
-   "dailyViews": 301.03577830764374,
+   "views": 25812,
+   "dailyViews": 297.8352139679027,
    "embeddable": true
   },
   {
@@ -1359,7 +1301,7 @@
    "title": "09/27 寵愛天使主題日由 #FubonAngels 8位漂亮的幹部們一同為悍將開出好球！",
    "publishedAt": "2026-09-27T09:09:25Z",
    "views": 17858,
-   "dailyViews": 259.72224934773345,
+   "dailyViews": 256.0558560609564,
    "embeddable": true
   },
   {
@@ -1369,8 +1311,8 @@
    "team": "中信兄弟",
    "title": "【易遊網爪嗨賴】10/05 Passion Sisters帶來開場舞蹈表演—新單曲《Never Stop》。CTBC Brothers 中信兄弟 @PASSIONSISTERS",
    "publishedAt": "2026-10-05T10:42:24Z",
-   "views": 15752,
-   "dailyViews": 259.5335753805434,
+   "views": 15775,
+   "dailyViews": 255.76370703738334,
    "embeddable": true
   },
   {
@@ -1380,8 +1322,8 @@
    "team": "樂天桃猿",
    "title": "0928｜大聖Ｘ卉妮 精湛特技超吸睛",
    "publishedAt": "2026-09-28T12:25:38Z",
-   "views": 15213,
-   "dailyViews": 224.97180828035164,
+   "views": 15262,
+   "dailyViews": 222.45759424842328,
    "embeddable": true
   },
   {
@@ -1391,19 +1333,8 @@
    "team": "富邦悍將",
    "title": "09/17 戰鬥到最後一刻！#FubonAngels 進擊巨人主題日最後一天開場齊舞，帶領悍將強攻出擊！",
    "publishedAt": "2026-09-17T10:39:32Z",
-   "views": 16702,
-   "dailyViews": 212.23580547567192,
-   "embeddable": true
-  },
-  {
-   "id": "-y5p3Fwe9M4",
-   "channelId": "UCMNRAapvcYtQks_QmfiTGkA",
-   "channelName": "CTBC Brothers 中信兄弟官方頻道",
-   "team": "中信兄弟",
-   "title": "【易遊網爪嗨賴】10/11 Passion Sisters 熱力開跳！季後挑戰賽 G3 賽前帶來精彩演出。CTBC Brothers 中信兄弟",
-   "publishedAt": "2026-10-11T09:06:31Z",
-   "views": 11066,
-   "dailyViews": 202.08151050744874,
+   "views": 16718,
+   "dailyViews": 209.81421884046367,
    "embeddable": true
   },
   {
@@ -1413,8 +1344,19 @@
    "team": "味全龍",
    "title": "【小龍女前進LG TWINS交流Vlog💦】（下集）大水降臨！涼水季Day2來啦🔫韓國交流行留下滿滿的回憶🇰🇷",
    "publishedAt": "2026-09-23T10:30:13Z",
-   "views": 14645,
-   "dailyViews": 201.43887028788012,
+   "views": 14650,
+   "dailyViews": 198.81529316205336,
+   "embeddable": true
+  },
+  {
+   "id": "-y5p3Fwe9M4",
+   "channelId": "UCMNRAapvcYtQks_QmfiTGkA",
+   "channelName": "CTBC Brothers 中信兄弟官方頻道",
+   "team": "中信兄弟",
+   "title": "【易遊網爪嗨賴】10/11 Passion Sisters 熱力開跳！季後挑戰賽 G3 賽前帶來精彩演出。CTBC Brothers 中信兄弟",
+   "publishedAt": "2026-10-11T09:06:31Z",
+   "views": 11074,
+   "dailyViews": 198.65597978463228,
    "embeddable": true
   },
   {
@@ -1424,8 +1366,8 @@
    "team": "統一7-ELEVEn獅",
    "title": "▍鏞不止步 ｜球迷祝福Round 1 －球迷與UniGirls送給鏞基基哥祝福",
    "publishedAt": "2026-09-21T06:00:39Z",
-   "views": 14903,
-   "dailyViews": 199.0007748253805,
+   "views": 14906,
+   "dailyViews": 196.45810399047448,
    "embeddable": true
   },
   {
@@ -1435,8 +1377,8 @@
    "team": "富邦悍將",
    "title": "09/28 味全 VS 富邦 賽前，寵愛天使主題日Fubon Angels全體擔任開球嘉賓，為球賽開出好球！",
    "publishedAt": "2026-09-28T09:55:28Z",
-   "views": 13059,
-   "dailyViews": 192.82082112905786,
+   "views": 13060,
+   "dailyViews": 190.0725199826858,
    "embeddable": true
   },
   {
@@ -1446,19 +1388,8 @@
    "team": "味全龍",
    "title": "【2026比賽嗨賴】09/13「小滴」來了！林襄帶來精彩中場舞表演✨",
    "publishedAt": "2026-09-13T09:41:48Z",
-   "views": 14619,
-   "dailyViews": 176.6954450659017,
-   "embeddable": true
-  },
-  {
-   "id": "b5fbOJtiJDY",
-   "channelId": "UCMNRAapvcYtQks_QmfiTGkA",
-   "channelName": "CTBC Brothers 中信兄弟官方頻道",
-   "team": "中信兄弟",
-   "title": "【易遊網爪嗨賴】09/06 邊荷律中場仙氣熱舞。CTBC Brothers 中信兄弟",
-   "publishedAt": "2026-09-06T10:41:33Z",
-   "views": 15489,
-   "dailyViews": 172.68697029615782,
+   "views": 14635,
+   "dailyViews": 174.80866314957484,
    "embeddable": true
   },
   {
@@ -1468,19 +1399,8 @@
    "team": "台鋼雄鷹",
    "title": "【9/25賽前】Wing Stars 開場表演〈LEMONADE〉",
    "publishedAt": "2026-09-25T08:29:32Z",
-   "views": 11488,
-   "dailyViews": 162.2925187029131,
-   "embeddable": true
-  },
-  {
-   "id": "0o3QJHzESdc",
-   "channelId": "UCz7KmzFeewFNZDVoRdM5I_Q",
-   "channelName": "Dragons味全龍官方頻道",
-   "team": "味全龍",
-   "title": "【小龍女挑戰日記直播精華—一日雪花冰店員🍧】芮妮削芒果驚魂記😬 遊戲王口水跌落神壇！",
-   "publishedAt": "2026-10-14T10:00:38Z",
-   "views": 8268,
-   "dailyViews": 159.8530602966358,
+   "views": 11503,
+   "dailyViews": 160.2752285737962,
    "embeddable": true
   },
   {
@@ -1490,8 +1410,19 @@
    "team": "台鋼雄鷹",
    "title": "【10/2賽前】Wing Stars 開場表演〈鷹雄做伙拚〉",
    "publishedAt": "2026-10-02T10:54:28Z",
-   "views": 10134,
-   "dailyViews": 159.12666238766622,
+   "views": 10175,
+   "dailyViews": 157.33811646218604,
+   "embeddable": true
+  },
+  {
+   "id": "0o3QJHzESdc",
+   "channelId": "UCz7KmzFeewFNZDVoRdM5I_Q",
+   "channelName": "Dragons味全龍官方頻道",
+   "team": "味全龍",
+   "title": "【小龍女挑戰日記直播精華—一日雪花冰店員🍧】芮妮削芒果驚魂記😬 遊戲王口水跌落神壇！",
+   "publishedAt": "2026-10-14T10:00:38Z",
+   "views": 8274,
+   "dailyViews": 156.98096160133457,
    "embeddable": true
   },
   {
@@ -1501,8 +1432,8 @@
    "team": "味全龍",
    "title": "【2026比賽嗨賴】09/26  Dragon Beauties 小龍女帶來精彩的開場舞蹈！",
    "publishedAt": "2026-09-26T09:15:15Z",
-   "views": 10942,
-   "dailyViews": 156.86551840826488,
+   "views": 10957,
+   "dailyViews": 154.89433748950518,
    "embeddable": true
   },
   {
@@ -1512,8 +1443,8 @@
    "team": "台鋼雄鷹",
    "title": "【9/13賽前】Wing Stars 開場表演〈Bar Bar Bar〉",
    "publishedAt": "2026-09-13T08:59:00Z",
-   "views": 12938,
-   "dailyViews": 156.3215474167619,
+   "views": 12963,
+   "dailyViews": 154.78240499946472,
    "embeddable": true
   },
   {
@@ -1523,8 +1454,8 @@
    "team": "台鋼雄鷹",
    "title": "【9/12賽前】Wing Stars 開場表演〈Heart Shaker〉",
    "publishedAt": "2026-09-12T08:39:11Z",
-   "views": 12461,
-   "dailyViews": 148.73644494850538,
+   "views": 12473,
+   "dailyViews": 147.15044359092127,
    "embeddable": true
   },
   {
@@ -1534,8 +1465,8 @@
    "team": "台鋼雄鷹",
    "title": "【9/11中場表演】Wing Stars Mingo",
    "publishedAt": "2026-09-11T12:17:29Z",
-   "views": 11677,
-   "dailyViews": 137.98120840575407,
+   "views": 11686,
+   "dailyViews": 136.4995662311508,
    "embeddable": true
   },
   {
@@ -1545,8 +1476,8 @@
    "team": "味全龍",
    "title": "【2026比賽嗨賴】09/09  Dragon Beauties 小龍女  帶來精彩的開場舞蹈🌟🌟",
    "publishedAt": "2026-09-09T10:36:03Z",
-   "views": 11395,
-   "dailyViews": 131.43339409195283,
+   "views": 11398,
+   "dailyViews": 129.99183014356402,
    "embeddable": true
   },
   {
@@ -1556,8 +1487,8 @@
    "team": "味全龍",
    "title": "【2026比賽嗨賴】09/16  Dragon Beauties 小龍女帶來精彩的開場舞蹈！",
    "publishedAt": "2026-09-16T10:37:34Z",
-   "views": 10356,
-   "dailyViews": 129.94239655865587,
+   "views": 10359,
+   "dailyViews": 128.39393635549044,
    "embeddable": true
   },
   {
@@ -1568,7 +1499,7 @@
    "title": "【2026比賽嗨賴】09/27  Dragon Beauties 小龍女帶來精彩的開場舞蹈！",
    "publishedAt": "2026-09-27T08:11:11Z",
    "views": 8523,
-   "dailyViews": 123.88350139717784,
+   "dailyViews": 122.13570187948085,
    "embeddable": true
   },
   {
@@ -1578,8 +1509,8 @@
    "team": "中信兄弟",
    "title": "【易遊網爪嗨賴】09/09 Passion Sisters 為主場賽事帶來精彩的開場舞蹈表演。CTBC Brothers 中信兄弟",
    "publishedAt": "2026-09-09T10:31:10Z",
-   "views": 10476,
-   "dailyViews": 120.82864248155988,
+   "views": 10477,
+   "dailyViews": 119.48339469165695,
    "embeddable": true
   },
   {
@@ -1589,8 +1520,8 @@
    "team": "味全龍",
    "title": "【2026比賽嗨賴】09/08   Dragon Beauties 小龍女帶來精彩的中場舞蹈！",
    "publishedAt": "2026-09-08T11:59:42Z",
-   "views": 9932,
-   "dailyViews": 113.327486577041,
+   "views": 9936,
+   "dailyViews": 112.11366584576551,
    "embeddable": true
   },
   {
@@ -1601,18 +1532,7 @@
    "title": "【#鷹JOY】主視覺拍攝花絮 #陳文杰 #吳念庭 #曾子祐 #黃子鵬 #王柏融╱Wing Stars #ET #NINA #恬魚",
    "publishedAt": "2026-09-26T14:08:33Z",
    "views": 7785,
-   "dailyViews": 111.93331944792858,
-   "embeddable": true
-  },
-  {
-   "id": "JNlL59A8uJ8",
-   "channelId": "UCMNRAapvcYtQks_QmfiTGkA",
-   "channelName": "CTBC Brothers 中信兄弟官方頻道",
-   "team": "中信兄弟",
-   "title": "【易遊網爪嗨賴】09/06 Passion Sistars於本週末晚間賽前，帶來精彩的牛仔舞蹈。CTBC Brothers 中信兄弟 @PASSIONSISTERS",
-   "publishedAt": "2026-09-06T09:03:35Z",
-   "views": 9561,
-   "dailyViews": 106.51486560185202,
+   "dailyViews": 110.37095067847156,
    "embeddable": true
   },
   {
@@ -1622,8 +1542,8 @@
    "team": "台鋼雄鷹",
    "title": "【#皇鷹學院】主視覺拍攝花絮 #陳文杰 #黃劼希 #高聖恩 #李欣穎 #王博玄 #顏郁軒╱Wing Stars #NINA #米亞",
    "publishedAt": "2026-09-08T07:07:34Z",
-   "views": 9228,
-   "dailyViews": 105.05143282202866,
+   "views": 9229,
+   "dailyViews": 103.89833957881974,
    "embeddable": true
   },
   {
@@ -1633,8 +1553,8 @@
    "team": "味全龍",
    "title": "【2026比賽嗨賴】09/08  Dragon Beauties 小龍女  帶來精彩的開場舞蹈🌟🌟",
    "publishedAt": "2026-09-08T10:32:56Z",
-   "views": 8008,
-   "dailyViews": 91.3112156010822,
+   "views": 8010,
+   "dailyViews": 90.32008032380405,
    "embeddable": true
   },
   {
@@ -1644,8 +1564,8 @@
    "team": "味全龍",
    "title": "【2026比賽嗨賴】09/12  Dragon Beauties 小龍女帶來精彩的開場舞蹈！",
    "publishedAt": "2026-09-12T09:09:09Z",
-   "views": 7631,
-   "dailyViews": 91.10744002516653,
+   "views": 7632,
+   "dailyViews": 90.0607690285288,
    "embeddable": true
   },
   {
@@ -1655,8 +1575,8 @@
    "team": "味全龍",
    "title": "【2026比賽嗨賴】09/17  Dragon Beauties 小龍女帶來精彩的開場舞蹈！",
    "publishedAt": "2026-09-17T10:46:03Z",
-   "views": 7103,
-   "dailyViews": 90.26449659971476,
+   "views": 7104,
+   "dailyViews": 89.16167425707702,
    "embeddable": true
   },
   {
@@ -1666,8 +1586,8 @@
    "team": "富邦悍將",
    "title": "09/18 榮譽小悍將 Rose、芃芃 擔任今晚的開球嘉賓為悍將投出好球",
    "publishedAt": "2026-09-18T11:04:00Z",
-   "views": 6877,
-   "dailyViews": 88.53158030451432,
+   "views": 6879,
+   "dailyViews": 87.44896485100928,
    "embeddable": true
   },
   {
@@ -1677,19 +1597,8 @@
    "team": "味全龍",
    "title": "【2026比賽嗨賴】09/09   Dragon Beauties 小龍女帶來精彩的中場舞蹈！",
    "publishedAt": "2026-09-09T13:07:45Z",
-   "views": 7051,
-   "dailyViews": 81.42732040919721,
-   "embeddable": true
-  },
-  {
-   "id": "HGCo5CWL2LA",
-   "channelId": "UCMNRAapvcYtQks_QmfiTGkA",
-   "channelName": "CTBC Brothers 中信兄弟官方頻道",
-   "team": "中信兄弟",
-   "title": "【易遊網爪嗨賴】09/06 金渡兒中場小遊戲，擔任關主與觀眾PK互動。CTBC Brothers 中信兄弟",
-   "publishedAt": "2026-09-06T10:51:06Z",
-   "views": 7292,
-   "dailyViews": 81.30457108216092,
+   "views": 7054,
+   "dailyViews": 80.54618281009266,
    "embeddable": true
   },
   {
@@ -1699,8 +1608,8 @@
    "team": "台鋼雄鷹",
    "title": "【9/25中場表演】Wing Stars、JOYFUL 〈靚仔〉",
    "publishedAt": "2026-09-25T10:28:47Z",
-   "views": 5344,
-   "dailyViews": 75.5838314105909,
+   "views": 5348,
+   "dailyViews": 74.60159035309154,
    "embeddable": true
   },
   {
@@ -1710,8 +1619,8 @@
    "team": "味全龍",
    "title": "【2026比賽嗨賴】09/18 新光人壽小龍女 寧寧／瑄瑄 帶來精彩的中場舞蹈！",
    "publishedAt": "2026-09-18T12:32:09Z",
-   "views": 5509,
-   "dailyViews": 70.97646238050002,
+   "views": 5518,
+   "dailyViews": 70.2019470854482,
    "embeddable": true
   },
   {
@@ -1721,8 +1630,8 @@
    "team": "中信兄弟",
    "title": "【易遊網爪嗨賴】09/10 Passion Sisters精彩的中場表演和有趣的中場問答互動。CTBC Brothers 中信兄弟",
    "publishedAt": "2026-09-10T12:18:36Z",
-   "views": 5377,
-   "dailyViews": 62.79584060463252,
+   "views": 5381,
+   "dailyViews": 62.12821054196972,
    "embeddable": true
   },
   {
@@ -1733,7 +1642,7 @@
    "title": "【9/7賽前】開場表演：鳳山高中 流行熱舞社",
    "publishedAt": "2026-09-07T11:04:49Z",
    "views": 4625,
-   "dailyViews": 52.15502958604471,
+   "dailyViews": 51.58234754803975,
    "embeddable": true
   },
   {
@@ -1744,7 +1653,7 @@
    "title": "09/27 中信 VS 富邦 賽前，Fubon Angels全體為寵愛天使主題日開出好球",
    "publishedAt": "2026-09-27T10:10:46Z",
    "views": 3047,
-   "dailyViews": 44.34227528973659,
+   "dailyViews": 43.715930817225995,
    "embeddable": true
   },
   {
@@ -1755,7 +1664,7 @@
    "title": "【2026比賽嗨賴】09/11 新光人壽小龍女 小蛙，帶來精彩的中場舞表演✨",
    "publishedAt": "2026-09-11T12:32:37Z",
    "views": 3526,
-   "dailyViews": 41.6701349559095,
+   "dailyViews": 41.19087448440945,
    "embeddable": true
   },
   {
@@ -1766,7 +1675,7 @@
    "title": "【易遊網爪嗨賴】09/09 Passion Sisters精彩的中場表演和有趣的中場問答活動。CTBC Brothers 中信兄弟",
    "publishedAt": "2026-09-09T12:51:37Z",
    "views": 3329,
-   "dailyViews": 38.43943863566931,
+   "dailyViews": 38.007363784813016,
    "embeddable": true
   },
   {
@@ -1777,7 +1686,7 @@
    "title": "【2026比賽嗨賴】09/18 新光人壽小龍女×橘應援團 帶來精彩的開場舞蹈！",
    "publishedAt": "2026-09-18T10:50:01Z",
    "views": 2131,
-   "dailyViews": 27.430160818143438,
+   "dailyViews": 27.08689377569995,
    "embeddable": true
   },
   {
@@ -1787,8 +1696,8 @@
    "team": "台鋼雄鷹",
    "title": "【9/12賽前】開場表演：雄女熱舞Korax 嘻哈組舞",
    "publishedAt": "2026-09-12T08:34:06Z",
-   "views": 2261,
-   "dailyViews": 26.986512532525676,
+   "views": 2268,
+   "dailyViews": 26.7556568357859,
    "embeddable": true
   },
   {
@@ -1799,7 +1708,7 @@
    "title": "【2026比賽嗨賴】09/16 龍迷×小龍女 德克士手槍腿接力賽中場活動！",
    "publishedAt": "2026-09-16T13:07:32Z",
    "views": 1454,
-   "dailyViews": 18.268004950425524,
+   "dailyViews": 18.04479849527074,
    "embeddable": true
   },
   {
@@ -1809,8 +1718,8 @@
    "team": "台鋼雄鷹",
    "title": "09/18 樂天 VS 富邦 賽前，2026年度榮譽小悍將集章活動表揚及賽前開球儀式，恭喜Rose、芃芃獲得榮譽小悍將前兩名",
    "publishedAt": "2026-09-18T11:08:55Z",
-   "views": 1139,
-   "dailyViews": 14.663647297412929,
+   "views": 1140,
+   "dailyViews": 14.492825588059652,
    "embeddable": true
   }
  ]
